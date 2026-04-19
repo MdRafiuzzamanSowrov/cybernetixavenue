@@ -34,7 +34,7 @@ function ContactPage() {
                 <Mail className="h-5 w-5 text-terminal mt-0.5" />
                 <div>
                   <div className="text-sm font-medium">Email</div>
-                  <div className="text-sm text-muted-foreground font-mono">hello@cybernetix_avenue.dev</div>
+                  <div className="text-sm text-muted-foreground font-mono">hello@cybernetix-avenue.dev</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">
