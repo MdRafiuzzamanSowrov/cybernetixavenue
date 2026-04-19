@@ -7,9 +7,9 @@ import { Bug, DollarSign, Shield } from "lucide-react";
 export const Route = createFileRoute("/bounty")({
   head: () => ({
     meta: [
-      { title: "Bug Bounty Programs — CyberRange" },
+      { title: "Bug Bounty Programs — Cybernetix_Avenue" },
       { name: "description", content: "Submit vulnerability reports against real company programs. Build reputation. Get paid." },
-      { property: "og:title", content: "Bug Bounty Programs — CyberRange" },
+      { property: "og:title", content: "Bug Bounty Programs — Cybernetix_Avenue" },
       { property: "og:description", content: "Public and private bug bounty programs with transparent triage and fast payouts." },
     ],
   }),

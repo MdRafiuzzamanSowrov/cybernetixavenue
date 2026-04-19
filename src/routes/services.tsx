@@ -6,9 +6,9 @@ import { ShieldCheck, Cloud, GraduationCap, Microscope, FileSearch, Users } from
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Security Services — CyberRange" },
+      { title: "Security Services — Cybernetix_Avenue" },
       { name: "description", content: "VAPT, web pentesting, cloud security audits, and security consulting from elite practitioners." },
-      { property: "og:title", content: "Security Services — CyberRange" },
+      { property: "og:title", content: "Security Services — Cybernetix_Avenue" },
       { property: "og:description", content: "On-demand offensive security services backed by vetted professionals." },
     ],
   }),

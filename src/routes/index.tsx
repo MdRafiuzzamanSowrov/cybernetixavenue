@@ -7,9 +7,9 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CyberRange — Learn, Hack, Earn" },
+      { title: "Cybernetix_Avenue — Learn, Hack, Earn" },
       { name: "description", content: "Hands-on cybersecurity training, CTF labs, bug bounty programs, and on-demand security services — all in one platform." },
-      { property: "og:title", content: "CyberRange — Learn, Hack, Earn" },
+      { property: "og:title", content: "Cybernetix_Avenue — Learn, Hack, Earn" },
       { property: "og:description", content: "Hands-on cybersecurity training, CTF labs, bug bounty programs, and on-demand security services." },
     ],
   }),
@@ -78,10 +78,10 @@ function HomePage() {
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <PersonaCard prompt="student@cyberrange:~$" title="Student" desc="Master security from zero. Track progress, earn certificates, join the leaderboard." />
-          <PersonaCard prompt="instructor@cyberrange:~$" title="Instructor" desc="Author courses and challenges. Reach a global audience of motivated learners." />
-          <PersonaCard prompt="researcher@cyberrange:~$" title="Researcher" desc="Hunt bugs across public & private programs. Build reputation. Get paid fast." />
-          <PersonaCard prompt="client@cyberrange:~$" title="Company" desc="Run bug bounty programs and book vetted pentesters on demand." />
+          <PersonaCard prompt="student@cybernetix_avenue:~$" title="Student" desc="Master security from zero. Track progress, earn certificates, join the leaderboard." />
+          <PersonaCard prompt="instructor@cybernetix_avenue:~$" title="Instructor" desc="Author courses and challenges. Reach a global audience of motivated learners." />
+          <PersonaCard prompt="researcher@cybernetix_avenue:~$" title="Researcher" desc="Hunt bugs across public & private programs. Build reputation. Get paid fast." />
+          <PersonaCard prompt="client@cybernetix_avenue:~$" title="Company" desc="Run bug bounty programs and book vetted pentesters on demand." />
         </div>
       </section>
 
@@ -98,7 +98,7 @@ function HomePage() {
             <Line prompt="$" cmd="curl https://target.lab/login -d 'user=admin'\\''--'" />
             <Line out="HTTP/1.1 302 Found" />
             <Line out="Set-Cookie: session=eyJ1c2VyIjoiYWRtaW4ifQ" />
-            <Line prompt="$" cmd='cyberrange submit-flag "flag{auth_bypass_classic}"' />
+            <Line prompt="$" cmd='cybernetix_avenue submit-flag "flag{auth_bypass_classic}"' />
             <Line out="✓ Correct! +250 points" highlight />
             <Line out="✓ Writeup unlocked. Rank: #142 → #128" highlight />
             <div className="flex items-center gap-1 pt-2">

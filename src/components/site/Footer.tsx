@@ -6,7 +6,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid gap-8 md:grid-cols-4">
         <div>
           <div className="font-mono text-sm font-semibold">
-            cyber<span className="text-terminal">range_</span>
+            Cybernetix<span className="text-terminal">_Avenue_</span>
           </div>
           <p className="mt-3 text-sm text-muted-foreground max-w-xs">
             Learn offense. Practice defense. Earn from real-world impact.
@@ -28,11 +28,12 @@ export function Footer() {
         <FooterCol title="Company" links={[
           { to: "/about", label: "About" },
           { to: "/contact", label: "Contact" },
+          { to: "/admin", label: "Admin" },
         ]} />
       </div>
       <div className="border-t border-border/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground font-mono">
-          <span>© {new Date().getFullYear()} cyberrange — all systems nominal.</span>
+          <span>© {new Date().getFullYear()} Cybernetix_Avenue — all systems nominal.</span>
           <span>$ uptime: <span className="text-terminal">99.97%</span></span>
         </div>
       </div>
