@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 const nav = [
   { to: "/courses", label: "Learn" },
   { to: "/labs", label: "Labs" },
-  { to: "/bounty", label: "Bug Bounty" },
+  { to: "/projects", label: "Projects" },
+  { to: "/bounty", label: "Bounty" },
   { to: "/services", label: "Services" },
   { to: "/pricing", label: "Pricing" },
-  { to: "/about", label: "About" },
 ] as const;
 
 export function Header() {
