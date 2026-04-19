@@ -20,7 +20,7 @@ export function Header() {
             <Terminal className="h-4 w-4" />
           </div>
           <span className="font-mono text-sm font-semibold tracking-tight">
-            cyber<span className="text-terminal">range</span>
+            Cybernetix<span className="text-terminal">_Avenue</span>
             <span className="text-terminal animate-pulse">_</span>
           </span>
         </Link>

@@ -6,7 +6,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid gap-8 md:grid-cols-4">
         <div>
           <div className="font-mono text-sm font-semibold">
-            cyber<span className="text-terminal">range_</span>
+            Cybernetix<span className="text-terminal">_Avenue_</span>
           </div>
           <p className="mt-3 text-sm text-muted-foreground max-w-xs">
             Learn offense. Practice defense. Earn from real-world impact.
