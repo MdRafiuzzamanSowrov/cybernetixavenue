@@ -16,8 +16,8 @@ export function Footer() {
           { to: "/courses", label: "Courses" },
           { to: "/labs", label: "CTF Labs" },
           { to: "/projects", label: "Projects" },
+          { to: "/tools", label: "Tools" },
           { to: "/bounty", label: "Bug Bounty" },
-          { to: "/pricing", label: "Pricing" },
         ]} />
         <FooterCol title="Services" links={[
           { to: "/services", label: "VAPT" },
