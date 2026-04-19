@@ -32,7 +32,7 @@ export function Footer() {
       </div>
       <div className="border-t border-border/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground font-mono">
-          <span>© {new Date().getFullYear()} cyberrange — all systems nominal.</span>
+          <span>© {new Date().getFullYear()} cybernetix_avenue — all systems nominal.</span>
           <span>$ uptime: <span className="text-terminal">99.97%</span></span>
         </div>
       </div>

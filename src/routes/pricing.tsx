@@ -6,9 +6,9 @@ import { Check } from "lucide-react";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Pricing — CyberRange" },
+      { title: "Pricing — Cybernetix_Avenue" },
       { name: "description", content: "Free, Pro, and Elite plans. Subscribe monthly. Cancel anytime." },
-      { property: "og:title", content: "Pricing — CyberRange" },
+      { property: "og:title", content: "Pricing — Cybernetix_Avenue" },
       { property: "og:description", content: "Three plans, one mission: make you better at security." },
     ],
   }),

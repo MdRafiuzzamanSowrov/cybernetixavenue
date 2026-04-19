@@ -6,9 +6,9 @@ import { Flag, Trophy } from "lucide-react";
 export const Route = createFileRoute("/labs")({
   head: () => ({
     meta: [
-      { title: "CTF Labs — CyberRange" },
+      { title: "CTF Labs — Cybernetix_Avenue" },
       { name: "description", content: "Hands-on capture-the-flag challenges across web, pwn, crypto, and forensics. Submit flags, climb the leaderboard." },
-      { property: "og:title", content: "CTF Labs — CyberRange" },
+      { property: "og:title", content: "CTF Labs — Cybernetix_Avenue" },
       { property: "og:description", content: "Hundreds of CTF challenges with server-side flag validation and global leaderboards." },
     ],
   }),

@@ -7,9 +7,9 @@ import { Clock, BookOpen } from "lucide-react";
 export const Route = createFileRoute("/courses")({
   head: () => ({
     meta: [
-      { title: "Courses — CyberRange" },
+      { title: "Courses — Cybernetix_Avenue" },
       { name: "description", content: "Structured cybersecurity courses from beginner fundamentals to advanced red and blue team operations." },
-      { property: "og:title", content: "Cybersecurity Courses — CyberRange" },
+      { property: "og:title", content: "Cybersecurity Courses — Cybernetix_Avenue" },
       { property: "og:description", content: "Web security, network, crypto, forensics, red team, blue team — all in one place." },
     ],
   }),

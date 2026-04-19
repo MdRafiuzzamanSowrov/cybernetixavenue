@@ -5,9 +5,9 @@ import { Target, Heart, Zap } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — CyberRange" },
+      { title: "About — Cybernetix_Avenue" },
       { name: "description", content: "We're building the unified home for offensive and defensive security — learning, practice, and paid work in one platform." },
-      { property: "og:title", content: "About CyberRange" },
+      { property: "og:title", content: "About Cybernetix_Avenue" },
       { property: "og:description", content: "One platform for hackers, defenders, instructors, and the companies that hire them." },
     ],
   }),
@@ -19,13 +19,13 @@ function AboutPage() {
     <SiteLayout>
       <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-20">
         <p className="font-mono text-xs text-terminal mb-3">$ whoami</p>
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">About CyberRange</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">About Cybernetix_Avenue</h1>
         <p className="mt-6 text-lg text-muted-foreground">
           Security has always been fragmented. You learn on one platform, practice on another,
           hunt bugs on a third, and look for paid work everywhere. We're collapsing the stack.
         </p>
         <p className="mt-4 text-muted-foreground">
-          CyberRange unifies four worlds: <span className="text-foreground">structured learning</span>,{" "}
+          Cybernetix_Avenue unifies four worlds: <span className="text-foreground">structured learning</span>,{" "}
           <span className="text-foreground">hands-on labs</span>,{" "}
           <span className="text-foreground">bug bounty</span>, and{" "}
           <span className="text-foreground">paid security services</span> — so a learner can become a hunter,

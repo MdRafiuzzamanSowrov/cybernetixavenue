@@ -7,9 +7,9 @@ import { Github, ExternalLink, GitBranch, Star } from "lucide-react";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Projects — CyberRange" },
+      { title: "Projects — Cybernetix_Avenue" },
       { name: "description", content: "Real-world cybersecurity projects: build your own scanners, honeypots, SIEMs, and offensive tooling — guided end-to-end." },
-      { property: "og:title", content: "Security Projects — CyberRange" },
+      { property: "og:title", content: "Security Projects — Cybernetix_Avenue" },
       { property: "og:description", content: "Portfolio-worthy security projects with full source, walkthroughs, and deployment guides." },
     ],
   }),

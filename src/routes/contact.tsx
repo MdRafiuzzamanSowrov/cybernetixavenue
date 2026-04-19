@@ -9,9 +9,9 @@ import { Mail, MessageSquare } from "lucide-react";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — CyberRange" },
+      { title: "Contact — Cybernetix_Avenue" },
       { name: "description", content: "Get in touch about training, bug bounty programs, or security services." },
-      { property: "og:title", content: "Contact CyberRange" },
+      { property: "og:title", content: "Contact Cybernetix_Avenue" },
       { property: "og:description", content: "Reach out about subscriptions, services, or partnerships." },
     ],
   }),
@@ -34,7 +34,7 @@ function ContactPage() {
                 <Mail className="h-5 w-5 text-terminal mt-0.5" />
                 <div>
                   <div className="text-sm font-medium">Email</div>
-                  <div className="text-sm text-muted-foreground font-mono">hello@cyberrange.dev</div>
+                  <div className="text-sm text-muted-foreground font-mono">hello@cybernetix_avenue.dev</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">
