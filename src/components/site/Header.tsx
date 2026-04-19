@@ -6,9 +6,9 @@ const nav = [
   { to: "/courses", label: "Learn" },
   { to: "/labs", label: "Labs" },
   { to: "/projects", label: "Projects" },
+  { to: "/tools", label: "Tools" },
   { to: "/bounty", label: "Bounty" },
   { to: "/services", label: "Services" },
-  { to: "/pricing", label: "Pricing" },
 ] as const;
 
 export function Header() {
