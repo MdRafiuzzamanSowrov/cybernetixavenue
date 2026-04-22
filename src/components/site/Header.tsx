@@ -7,7 +7,6 @@ const nav = [
   { to: "/labs", label: "Labs" },
   { to: "/projects", label: "Projects" },
   { to: "/tools", label: "Tools" },
-  { to: "/admin", label: "Admin" },
 ] as const;
 
 export function Header() {
@@ -37,7 +36,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex">
-            <Link to="/contact">Sign in</Link>
+            <Link to="/about">Sign in</Link>
           </Button>
           <Button size="sm" asChild className="font-mono">
             <Link to="/pricing">Get started</Link>

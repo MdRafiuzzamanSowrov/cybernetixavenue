@@ -194,7 +194,7 @@ function ProjectsPage() {
               official guided builds.
             </p>
             <Button asChild className="mt-6 font-mono">
-              <Link to="/contact">Submit a project →</Link>
+              <Link to="/about">Submit a project →</Link>
             </Button>
           </div>
         </div>

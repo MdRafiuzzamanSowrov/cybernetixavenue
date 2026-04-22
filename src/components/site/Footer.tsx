@@ -26,8 +26,7 @@ export function Footer() {
         ]} />
         <FooterCol title="Company" links={[
           { to: "/about", label: "About" },
-          { to: "/contact", label: "Contact" },
-          { to: "/admin", label: "Admin" },
+          { to: "/pricing", label: "Pricing" },
         ]} />
       </div>
       <div className="border-t border-border/60">

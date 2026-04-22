@@ -83,7 +83,7 @@ function PricingPage() {
                 className={`mt-6 w-full font-mono ${t.highlight ? "glow-terminal" : ""}`}
                 variant={t.highlight ? "default" : "outline"}
               >
-                <Link to="/contact">{t.cta}</Link>
+                <Link to="/about">{t.cta}</Link>
               </Button>
               <ul className="mt-8 space-y-3">
                 {t.features.map((f) => (
@@ -98,7 +98,7 @@ function PricingPage() {
         </div>
 
         <p className="text-center text-xs text-muted-foreground font-mono mt-10">
-          # corporate / team plans available — <Link to="/contact" className="text-terminal hover:underline">contact us</Link>
+          # corporate / team plans available — <Link to="/about" className="text-terminal hover:underline">learn more</Link>
         </p>
       </section>
     </SiteLayout>
