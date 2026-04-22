@@ -47,7 +47,7 @@ function ServicesPage() {
               <div className="mt-6 flex items-center justify-between">
                 <span className="text-xs text-muted-foreground font-mono">from <span className="text-terminal">{s.from}</span></span>
                 <Button variant="outline" size="sm" asChild>
-                  <Link to="/contact">Request quote →</Link>
+                  <Link to="/pricing">Request quote →</Link>
                 </Button>
               </div>
             </div>
