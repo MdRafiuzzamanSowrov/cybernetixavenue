@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { Terminal } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { Terminal, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 
 const nav = [
   { to: "/courses", label: "Learn" },
@@ -12,6 +13,9 @@ const nav = [
 ] as const;
 
 export function Header() {
+  const { user, isAdmin, signOut } = useAuth();
+  const navigate = useNavigate();
+
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -37,12 +41,36 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex">
-            <Link to="/about">Sign in</Link>
-          </Button>
-          <Button size="sm" asChild className="font-mono">
-            <Link to="/pricing">Get started</Link>
-          </Button>
+          {user ? (
+            <>
+              {isAdmin && (
+                <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex font-mono text-warning">
+                  <Link to="/admin">Admin</Link>
+                </Button>
+              )}
+              <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex">
+                <Link to="/dashboard">Dashboard</Link>
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => signOut().then(() => navigate({ to: "/" }))}
+                className="font-mono"
+              >
+                <LogOut className="h-4 w-4 sm:mr-2" />
+                <span className="hidden sm:inline">Sign out</span>
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex">
+                <Link to="/auth">Sign in</Link>
+              </Button>
+              <Button size="sm" asChild className="font-mono">
+                <Link to="/auth">Get started</Link>
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </header>
