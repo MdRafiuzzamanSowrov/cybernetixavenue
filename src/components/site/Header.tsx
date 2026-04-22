@@ -7,6 +7,7 @@ const nav = [
   { to: "/labs", label: "Labs" },
   { to: "/projects", label: "Projects" },
   { to: "/tools", label: "Tools" },
+  { to: "/authors", label: "Authors" },
 ] as const;
 
 export function Header() {
