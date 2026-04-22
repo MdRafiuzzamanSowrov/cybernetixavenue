@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Terminal, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -20,12 +20,8 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md border border-primary/40 bg-primary/10 text-primary group-hover:glow-terminal transition-shadow">
-            <Terminal className="h-4 w-4" />
-          </div>
           <span className="font-mono text-sm font-semibold tracking-tight">
             Cybernetix<span className="text-terminal">_Avenue</span>
-            <span className="text-terminal animate-pulse">_</span>
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-1">
