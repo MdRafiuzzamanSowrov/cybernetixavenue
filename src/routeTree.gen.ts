@@ -16,7 +16,6 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LabsRouteImport } from './routes/labs'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as BountyRouteImport } from './routes/bounty'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -56,11 +55,6 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BountyRoute = BountyRouteImport.update({
-  id: '/bounty',
-  path: '/bounty',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -81,7 +75,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
-  '/bounty': typeof BountyRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
   '/labs': typeof LabsRoute
@@ -94,7 +87,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
-  '/bounty': typeof BountyRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
   '/labs': typeof LabsRoute
@@ -108,7 +100,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
-  '/bounty': typeof BountyRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
   '/labs': typeof LabsRoute
@@ -123,7 +114,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
-    | '/bounty'
     | '/contact'
     | '/courses'
     | '/labs'
@@ -136,7 +126,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
-    | '/bounty'
     | '/contact'
     | '/courses'
     | '/labs'
@@ -149,7 +138,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
-    | '/bounty'
     | '/contact'
     | '/courses'
     | '/labs'
@@ -163,7 +151,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
-  BountyRoute: typeof BountyRoute
   ContactRoute: typeof ContactRoute
   CoursesRoute: typeof CoursesRoute
   LabsRoute: typeof LabsRoute
@@ -224,13 +211,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bounty': {
-      id: '/bounty'
-      path: '/bounty'
-      fullPath: '/bounty'
-      preLoaderRoute: typeof BountyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin': {
       id: '/admin'
       path: '/admin'
@@ -259,7 +239,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
-  BountyRoute: BountyRoute,
   ContactRoute: ContactRoute,
   CoursesRoute: CoursesRoute,
   LabsRoute: LabsRoute,
