@@ -3,14 +3,17 @@ import { useEffect, useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Shield, Users, Flag } from "lucide-react";
+import { Shield, Users, Flag, Plus, Trash2, Upload, Trophy } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
-    meta: [{ title: "Admin Console — Cybernetix_Avenue" }],
+    meta: [{ title: "Admin Console — Cybernetix Avenue" }],
   }),
   component: AdminPage,
 });
@@ -38,13 +41,28 @@ interface SubmissionRow {
   created_at: string;
 }
 
+interface ChallengeRow {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  category: string;
+  difficulty: string;
+  points: number;
+  flag: string;
+  file_url: string | null;
+  is_active: boolean;
+  created_at: string;
+}
+
 function AdminPage() {
   const { user, isAdmin, loading, refreshRoles } = useAuth();
   const navigate = useNavigate();
   const [profiles, setProfiles] = useState<ProfileRow[]>([]);
   const [roles, setRoles] = useState<RoleRow[]>([]);
   const [subs, setSubs] = useState<SubmissionRow[]>([]);
-  const [tab, setTab] = useState<"users" | "submissions">("users");
+  const [challenges, setChallenges] = useState<ChallengeRow[]>([]);
+  const [tab, setTab] = useState<"users" | "submissions" | "challenges">("users");
 
   useEffect(() => {
     if (loading) return;
@@ -59,14 +77,16 @@ function AdminPage() {
   }, [user, isAdmin, loading, navigate]);
 
   const loadData = async () => {
-    const [{ data: p }, { data: r }, { data: s }] = await Promise.all([
+    const [{ data: p }, { data: r }, { data: s }, { data: c }] = await Promise.all([
       supabase.from("profiles").select("user_id, username, display_name, country, created_at").order("created_at", { ascending: false }),
       supabase.from("user_roles").select("user_id, role"),
       supabase.from("flag_submissions").select("*").order("created_at", { ascending: false }).limit(100),
+      supabase.from("ctf_challenges").select("*").order("created_at", { ascending: false }),
     ]);
     setProfiles(p ?? []);
     setRoles((r ?? []) as RoleRow[]);
     setSubs((s ?? []) as SubmissionRow[]);
+    setChallenges((c ?? []) as ChallengeRow[]);
   };
 
   useEffect(() => {
@@ -90,6 +110,20 @@ function AdminPage() {
     if (uid === user?.id) await refreshRoles();
   };
 
+  const deleteChallenge = async (id: string) => {
+    if (!confirm("Delete this challenge?")) return;
+    const { error } = await supabase.from("ctf_challenges").delete().eq("id", id);
+    if (error) return toast.error(error.message);
+    toast.success("Challenge deleted");
+    loadData();
+  };
+
+  const toggleActive = async (c: ChallengeRow) => {
+    const { error } = await supabase.from("ctf_challenges").update({ is_active: !c.is_active }).eq("id", c.id);
+    if (error) return toast.error(error.message);
+    loadData();
+  };
+
   if (loading || !isAdmin) {
     return (
       <SiteLayout>
@@ -106,17 +140,19 @@ function AdminPage() {
           <h1 className="text-3xl font-bold flex items-center gap-3">
             <Shield className="h-7 w-7 text-warning" /> Admin Console
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">Full visibility across users, roles, and flag submissions.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Full visibility across users, roles, challenges, and flag submissions.</p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3 mb-8">
+        <div className="grid gap-4 md:grid-cols-4 mb-8">
           <Stat icon={<Users />} label="Registered users" value={profiles.length.toString()} />
           <Stat icon={<Shield />} label="Admins" value={roles.filter((r) => r.role === "admin").length.toString()} />
+          <Stat icon={<Trophy />} label="Challenges" value={challenges.length.toString()} />
           <Stat icon={<Flag />} label="Flag submissions" value={subs.length.toString()} />
         </div>
 
-        <div className="flex gap-2 mb-4 border-b border-border">
+        <div className="flex gap-2 mb-4 border-b border-border overflow-x-auto">
           <TabBtn active={tab === "users"} onClick={() => setTab("users")}>Users ({profiles.length})</TabBtn>
+          <TabBtn active={tab === "challenges"} onClick={() => setTab("challenges")}>Challenges ({challenges.length})</TabBtn>
           <TabBtn active={tab === "submissions"} onClick={() => setTab("submissions")}>Submissions ({subs.length})</TabBtn>
         </div>
 
@@ -171,6 +207,65 @@ function AdminPage() {
           </div>
         )}
 
+        {tab === "challenges" && (
+          <div className="space-y-6">
+            <ChallengeForm onCreated={loadData} />
+            <div className="rounded-lg border border-border bg-card overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-muted/30 font-mono text-xs uppercase text-muted-foreground">
+                  <tr>
+                    <th className="text-left p-3">Title</th>
+                    <th className="text-left p-3">Category</th>
+                    <th className="text-left p-3">Difficulty</th>
+                    <th className="text-left p-3">Points</th>
+                    <th className="text-left p-3">Flag</th>
+                    <th className="text-left p-3">File</th>
+                    <th className="text-left p-3">Status</th>
+                    <th className="text-right p-3">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {challenges.map((c) => (
+                    <tr key={c.id} className="hover:bg-muted/20">
+                      <td className="p-3">
+                        <div className="font-medium">{c.title}</div>
+                        <div className="text-xs text-muted-foreground font-mono">{c.slug}</div>
+                      </td>
+                      <td className="p-3 font-mono text-xs">{c.category}</td>
+                      <td className="p-3 font-mono text-xs">{c.difficulty}</td>
+                      <td className="p-3 font-mono text-xs text-terminal">{c.points}</td>
+                      <td className="p-3 font-mono text-xs text-muted-foreground truncate max-w-[160px]">{c.flag}</td>
+                      <td className="p-3 text-xs">
+                        {c.file_url ? (
+                          <a href={c.file_url} target="_blank" rel="noreferrer" className="text-terminal underline font-mono">download</a>
+                        ) : (
+                          <span className="text-muted-foreground">—</span>
+                        )}
+                      </td>
+                      <td className="p-3">
+                        <button
+                          onClick={() => toggleActive(c)}
+                          className={`font-mono text-xs px-2 py-1 rounded border ${c.is_active ? "border-terminal/40 text-terminal" : "border-muted text-muted-foreground"}`}
+                        >
+                          {c.is_active ? "active" : "hidden"}
+                        </button>
+                      </td>
+                      <td className="p-3 text-right">
+                        <Button size="sm" variant="outline" onClick={() => deleteChallenge(c.id)} className="font-mono text-xs">
+                          <Trash2 className="h-3 w-3" />
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                  {challenges.length === 0 && (
+                    <tr><td colSpan={8} className="p-8 text-center text-sm text-muted-foreground">No challenges yet. Upload one above.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
         {tab === "submissions" && (
           <div className="rounded-lg border border-border bg-card overflow-x-auto">
             <table className="w-full text-sm">
@@ -216,6 +311,118 @@ function AdminPage() {
   );
 }
 
+function ChallengeForm({ onCreated }: { onCreated: () => void }) {
+  const { user } = useAuth();
+  const [title, setTitle] = useState("");
+  const [slug, setSlug] = useState("");
+  const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("web");
+  const [difficulty, setDifficulty] = useState("easy");
+  const [points, setPoints] = useState(100);
+  const [flag, setFlag] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user) return;
+    if (!title || !slug || !description || !flag) {
+      toast.error("Fill in all required fields");
+      return;
+    }
+    setBusy(true);
+    try {
+      let file_url: string | null = null;
+      if (file) {
+        const path = `${slug}/${Date.now()}-${file.name}`;
+        const { error: upErr } = await supabase.storage.from("ctf-files").upload(path, file);
+        if (upErr) throw upErr;
+        const { data: pub } = supabase.storage.from("ctf-files").getPublicUrl(path);
+        file_url = pub.publicUrl;
+      }
+      const { error } = await supabase.from("ctf_challenges").insert({
+        title, slug, description, category, difficulty, points, flag, file_url,
+        created_by: user.id,
+      });
+      if (error) throw error;
+      toast.success("Challenge uploaded");
+      setTitle(""); setSlug(""); setDescription(""); setFlag(""); setFile(null); setPoints(100);
+      onCreated();
+    } catch (err: any) {
+      toast.error(err.message ?? "Failed to upload");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="rounded-lg border border-border bg-card p-6 space-y-4">
+      <div className="flex items-center gap-2">
+        <Plus className="h-5 w-5 text-terminal" />
+        <h2 className="font-mono text-sm">$ ./upload --new-challenge</h2>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div>
+          <Label className="font-mono text-xs">Title *</Label>
+          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="SQL Injection 101" />
+        </div>
+        <div>
+          <Label className="font-mono text-xs">Slug *</Label>
+          <Input value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} placeholder="sql-injection-101" />
+        </div>
+      </div>
+
+      <div>
+        <Label className="font-mono text-xs">Description *</Label>
+        <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Describe the challenge…" rows={3} />
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-4">
+        <div>
+          <Label className="font-mono text-xs">Category</Label>
+          <select value={category} onChange={(e) => setCategory(e.target.value)} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
+            <option value="web">web</option>
+            <option value="crypto">crypto</option>
+            <option value="pwn">pwn</option>
+            <option value="reverse">reverse</option>
+            <option value="forensics">forensics</option>
+            <option value="osint">osint</option>
+            <option value="misc">misc</option>
+          </select>
+        </div>
+        <div>
+          <Label className="font-mono text-xs">Difficulty</Label>
+          <select value={difficulty} onChange={(e) => setDifficulty(e.target.value)} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
+            <option value="easy">easy</option>
+            <option value="medium">medium</option>
+            <option value="hard">hard</option>
+            <option value="insane">insane</option>
+          </select>
+        </div>
+        <div>
+          <Label className="font-mono text-xs">Points</Label>
+          <Input type="number" value={points} onChange={(e) => setPoints(parseInt(e.target.value) || 0)} />
+        </div>
+        <div>
+          <Label className="font-mono text-xs">Flag *</Label>
+          <Input value={flag} onChange={(e) => setFlag(e.target.value)} placeholder="flag{...}" className="font-mono" />
+        </div>
+      </div>
+
+      <div>
+        <Label className="font-mono text-xs flex items-center gap-2"><Upload className="h-3 w-3" /> Challenge file (optional)</Label>
+        <Input type="file" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+        {file && <p className="text-xs text-muted-foreground mt-1 font-mono">{file.name} ({(file.size / 1024).toFixed(1)} KB)</p>}
+      </div>
+
+      <Button type="submit" disabled={busy} className="font-mono">
+        {busy ? "Uploading…" : "Upload challenge"}
+      </Button>
+    </form>
+  );
+}
+
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="rounded-lg border border-border bg-card p-6">
@@ -232,7 +439,7 @@ function TabBtn({ active, onClick, children }: { active: boolean; onClick: () =>
   return (
     <button
       onClick={onClick}
-      className={`px-4 py-2 text-sm font-mono border-b-2 transition-colors -mb-px ${
+      className={`px-4 py-2 text-sm font-mono border-b-2 transition-colors -mb-px whitespace-nowrap ${
         active ? "border-terminal text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
       }`}
     >
