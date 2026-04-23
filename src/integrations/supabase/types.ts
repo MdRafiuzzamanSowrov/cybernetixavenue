@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      ctf_challenges: {
+        Row: {
+          category: string
+          created_at: string
+          created_by: string
+          description: string
+          difficulty: string
+          file_url: string | null
+          flag: string
+          id: string
+          is_active: boolean
+          points: number
+          slug: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          created_by: string
+          description: string
+          difficulty?: string
+          file_url?: string | null
+          flag: string
+          id?: string
+          is_active?: boolean
+          points?: number
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          created_by?: string
+          description?: string
+          difficulty?: string
+          file_url?: string | null
+          flag?: string
+          id?: string
+          is_active?: boolean
+          points?: number
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       flag_submissions: {
         Row: {
           created_at: string
