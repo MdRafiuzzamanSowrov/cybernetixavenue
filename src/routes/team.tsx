@@ -2,7 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Github, Globe, Twitter, Users } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Github, Globe, Linkedin, Twitter, Users, Bug, Shield } from "lucide-react";
+
+const sourovAvatar = "https://mdrafiuzzamansourov.lovable.app/assets/profile-B2ToFRoX.png";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
@@ -16,7 +19,47 @@ export const Route = createFileRoute("/team")({
   component: TeamPage,
 });
 
-const team = [
+type Member = {
+  handle: string;
+  name: string;
+  role: string;
+  focus: string;
+  bio: string;
+  courses: number;
+  labs: number;
+  rep: number;
+  avatar?: string;
+  featured?: boolean;
+  links?: {
+    github?: string;
+    linkedin?: string;
+    twitter?: string;
+    website?: string;
+    bugcrowd?: string;
+    hackerone?: string;
+  };
+};
+
+const team: Member[] = [
+  {
+    handle: "sowrov",
+    name: "Md. Rafiuzzaman Sowrov",
+    role: "Founder · Cybersecurity Specialist",
+    focus: "Ethical Hacking · Bug Bounty · CTF",
+    bio: "Certified Ethical Hacker (CAPT, CRTOM, CCEP, CSCRB, CPPS) and ISO/IEC 42001:2023 Lead Auditor. CS50x & Aspire Leadership Program alumnus. Active bug bounty hunter on HackerOne, Bugcrowd, and YesWeHack — breaking systems to build them stronger.",
+    courses: 12,
+    labs: 28,
+    rep: 12480,
+    avatar: sourovAvatar,
+    featured: true,
+    links: {
+      github: "https://github.com/Rafiuzzaman-sourov",
+      linkedin: "https://linkedin.com/in/md-rafiuzzaman-sourov-715b78279",
+      website: "https://mdrafiuzzamansourov.lovable.app",
+      bugcrowd: "https://bugcrowd.com/h/Md_Rafiuzzaman_Sowrov",
+      hackerone: "https://hackerone.com/md_rafiuzzaman_sowrov",
+    },
+  },
   {
     handle: "n0ctis",
     name: "Aarav Mehta",
