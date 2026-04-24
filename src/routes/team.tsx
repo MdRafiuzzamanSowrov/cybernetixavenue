@@ -4,19 +4,19 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Github, Globe, Twitter, Users } from "lucide-react";
 
-export const Route = createFileRoute("/authors")({
+export const Route = createFileRoute("/team")({
   head: () => ({
     meta: [
-      { title: "Authors — Cybernetix_Avenue" },
-      { name: "description", content: "Meet the practitioners behind Cybernetix_Avenue — the researchers, instructors, and engineers writing our courses, labs, and tooling." },
-      { property: "og:title", content: "Authors — Cybernetix_Avenue" },
-      { property: "og:description", content: "Meet the practitioners writing our courses, labs, and tooling." },
+      { title: "Team — Cybernetix Avenue" },
+      { name: "description", content: "Meet the Cybernetix Avenue team — the researchers, engineers, instructors, and operators building our courses, labs, and tooling." },
+      { property: "og:title", content: "Team — Cybernetix Avenue" },
+      { property: "og:description", content: "Meet the team building Cybernetix Avenue." },
     ],
   }),
-  component: AuthorsPage,
+  component: TeamPage,
 });
 
-const authors = [
+const team = [
   {
     handle: "n0ctis",
     name: "Aarav Mehta",
@@ -77,29 +77,49 @@ const authors = [
     labs: 9,
     rep: 5120,
   },
+  {
+    handle: "ops_neo",
+    name: "Lucas Romano",
+    role: "Platform Engineer",
+    focus: "Infra · K8s · CI/CD",
+    bio: "Keeps the lab infrastructure running. Built our ephemeral container orchestrator.",
+    courses: 2,
+    labs: 7,
+    rep: 4380,
+  },
+  {
+    handle: "sigma.k",
+    name: "Hana Park",
+    role: "Community & Education Lead",
+    focus: "Mentorship · Curriculum",
+    bio: "Designs the learning paths and runs our mentor program. Former CS lecturer.",
+    courses: 4,
+    labs: 6,
+    rep: 5210,
+  },
 ];
 
-function AuthorsPage() {
+function TeamPage() {
   return (
     <SiteLayout>
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs text-terminal mb-3">$ cat /authors/roster.json</p>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">Authors</h1>
+          <p className="font-mono text-xs text-terminal mb-3">$ cat /team/roster.json</p>
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">Our Team</h1>
           <p className="mt-3 text-muted-foreground">
-            Practitioners — not influencers. Every course, lab, and tool on Cybernetix_Avenue is written by someone who ships in the field.
+            The people behind Cybernetix Avenue — researchers, engineers, instructors, and operators who design, build, and ship every course, lab, and tool on the platform.
           </p>
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-3">
-          <Stat label="Active authors" value="42" />
+          <Stat label="Team members" value="42" />
           <Stat label="Courses shipped" value="138" />
           <Stat label="Labs published" value="312" />
         </div>
 
-        <h2 className="text-2xl font-bold mt-16 mb-4">Featured roster</h2>
+        <h2 className="text-2xl font-bold mt-16 mb-4">Meet the team</h2>
         <div className="grid gap-4 md:grid-cols-2">
-          {authors.map((a) => (
+          {team.map((a) => (
             <article
               key={a.handle}
               className="rounded-lg border border-border bg-card p-6 hover:border-primary/40 transition-colors"
@@ -140,12 +160,12 @@ function AuthorsPage() {
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-primary/10 text-terminal">
             <Users className="h-5 w-5" />
           </div>
-          <h3 className="mt-4 text-xl font-bold">Write for Cybernetix_Avenue</h3>
+          <h3 className="mt-4 text-xl font-bold">Join the team</h3>
           <p className="mt-2 text-sm text-muted-foreground max-w-xl mx-auto">
-            We pay authors per published course and lab, plus revenue share on enrolled learners. Pitch a topic you've shipped in the real world.
+            We're hiring practitioners who ship in the real world — researchers, engineers, and instructors. Pitch what you'd build with us.
           </p>
           <Button asChild className="mt-6 font-mono">
-            <Link to="/about">Apply as author →</Link>
+            <Link to="/about">Get in touch →</Link>
           </Button>
         </div>
       </section>
