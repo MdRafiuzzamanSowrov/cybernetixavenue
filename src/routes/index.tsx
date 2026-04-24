@@ -118,8 +118,67 @@ function HomePage() {
         </div>
       </section>
 
+      {/* COMMUNITY */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+        <div className="max-w-2xl mx-auto text-center mb-12">
+          <p className="font-mono text-xs text-terminal mb-3">$ ./join --community</p>
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-primary/10 text-terminal mb-4">
+            <Users className="h-5 w-5" />
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Join the community</h2>
+          <p className="mt-3 text-muted-foreground">
+            Connect with hackers, defenders, and learners across the platforms where we hang out.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <CommunityCard
+            icon={<Linkedin className="h-5 w-5" />}
+            name="LinkedIn"
+            handle="/company/cybernetix-avenue"
+            desc="Company updates, hiring, and industry posts."
+            href="https://linkedin.com"
+          />
+          <CommunityCard
+            icon={<Youtube className="h-5 w-5" />}
+            name="YouTube"
+            handle="@CybernetixAvenue"
+            desc="Walkthroughs, tutorials, and live CTF streams."
+            href="https://youtube.com"
+          />
+          <CommunityCard
+            icon={<Facebook className="h-5 w-5" />}
+            name="Facebook"
+            handle="/CybernetixAvenue"
+            desc="Community discussions, events, and announcements."
+            href="https://facebook.com"
+          />
+          <CommunityCard
+            icon={<MessageCircle className="h-5 w-5" />}
+            name="Discord"
+            handle="discord.gg/cybernetix"
+            desc="Real-time chat with the team and other learners."
+            href="https://discord.com"
+          />
+          <CommunityCard
+            icon={<Github className="h-5 w-5" />}
+            name="GitHub"
+            handle="@cybernetix-avenue"
+            desc="Open-source tools, labs, and writeups."
+            href="https://github.com"
+          />
+          <CommunityCard
+            icon={<Twitter className="h-5 w-5" />}
+            name="Twitter / X"
+            handle="@CybernetixAve"
+            desc="Threat intel drops, news, and quick takes."
+            href="https://twitter.com"
+          />
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+
         <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-card p-10 sm:p-16 text-center">
           <div className="absolute inset-0 grid-bg opacity-30" />
           <div className="relative">
