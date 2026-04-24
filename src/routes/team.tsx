@@ -173,9 +173,9 @@ function TeamPage() {
             >
               <div className="flex items-start gap-4">
                 {a.avatar ? (
-                  <Avatar className="h-14 w-14 shrink-0 border border-terminal/40">
-                    <AvatarImage src={a.avatar} alt={a.name} />
-                    <AvatarFallback className="font-mono text-sm">{a.handle.slice(0, 2)}</AvatarFallback>
+                  <Avatar className="h-9 w-9 shrink-0 border border-terminal/40">
+                    <AvatarImage src={a.avatar} alt={a.name} className="object-cover" />
+                    <AvatarFallback className="font-mono text-xs">{a.handle.slice(0, 2)}</AvatarFallback>
                   </Avatar>
                 ) : (
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-primary/40 bg-primary/10 text-terminal font-mono text-sm">
