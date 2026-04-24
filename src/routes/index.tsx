@@ -246,3 +246,28 @@ function Line({ prompt, cmd, out, highlight }: { prompt?: string; cmd?: string; 
   }
   return <div className={highlight ? "text-terminal" : "text-muted-foreground"}>{out}</div>;
 }
+
+function CommunityCard({ icon, name, handle, desc, href }: { icon: React.ReactNode; name: string; handle: string; desc: string; href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="group flex flex-col rounded-lg border border-border bg-card p-6 hover:border-primary/40 hover:glow-terminal transition-all"
+    >
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-terminal group-hover:scale-110 transition-transform">
+          {icon}
+        </div>
+        <div>
+          <h3 className="font-semibold leading-tight">{name}</h3>
+          <p className="font-mono text-xs text-terminal/80">{handle}</p>
+        </div>
+      </div>
+      <p className="mt-4 text-sm text-muted-foreground">{desc}</p>
+      <div className="mt-4 inline-flex items-center gap-1 text-xs font-mono text-terminal opacity-0 group-hover:opacity-100 transition-opacity">
+        Visit <ArrowRight className="h-3 w-3" />
+      </div>
+    </a>
+  );
+}
