@@ -10,13 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as TeamRouteImport } from './routes/team'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LabsRouteImport } from './routes/labs'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CoursesRouteImport } from './routes/courses'
-import { Route as AuthorsRouteImport } from './routes/authors'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
@@ -25,6 +25,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const ToolsRoute = ToolsRouteImport.update({
   id: '/tools',
   path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -57,11 +62,6 @@ const CoursesRoute = CoursesRouteImport.update({
   path: '/courses',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthorsRoute = AuthorsRouteImport.update({
-  id: '/authors',
-  path: '/authors',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -88,13 +88,13 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
-  '/authors': typeof AuthorsRoute
   '/courses': typeof CoursesRoute
   '/dashboard': typeof DashboardRoute
   '/labs': typeof LabsRoute
   '/pricing': typeof PricingRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/team': typeof TeamRoute
   '/tools': typeof ToolsRoute
 }
 export interface FileRoutesByTo {
@@ -102,13 +102,13 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
-  '/authors': typeof AuthorsRoute
   '/courses': typeof CoursesRoute
   '/dashboard': typeof DashboardRoute
   '/labs': typeof LabsRoute
   '/pricing': typeof PricingRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/team': typeof TeamRoute
   '/tools': typeof ToolsRoute
 }
 export interface FileRoutesById {
@@ -117,13 +117,13 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
-  '/authors': typeof AuthorsRoute
   '/courses': typeof CoursesRoute
   '/dashboard': typeof DashboardRoute
   '/labs': typeof LabsRoute
   '/pricing': typeof PricingRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/team': typeof TeamRoute
   '/tools': typeof ToolsRoute
 }
 export interface FileRouteTypes {
@@ -133,13 +133,13 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/auth'
-    | '/authors'
     | '/courses'
     | '/dashboard'
     | '/labs'
     | '/pricing'
     | '/projects'
     | '/services'
+    | '/team'
     | '/tools'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -147,13 +147,13 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/auth'
-    | '/authors'
     | '/courses'
     | '/dashboard'
     | '/labs'
     | '/pricing'
     | '/projects'
     | '/services'
+    | '/team'
     | '/tools'
   id:
     | '__root__'
@@ -161,13 +161,13 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/auth'
-    | '/authors'
     | '/courses'
     | '/dashboard'
     | '/labs'
     | '/pricing'
     | '/projects'
     | '/services'
+    | '/team'
     | '/tools'
   fileRoutesById: FileRoutesById
 }
@@ -176,13 +176,13 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   AuthRoute: typeof AuthRoute
-  AuthorsRoute: typeof AuthorsRoute
   CoursesRoute: typeof CoursesRoute
   DashboardRoute: typeof DashboardRoute
   LabsRoute: typeof LabsRoute
   PricingRoute: typeof PricingRoute
   ProjectsRoute: typeof ProjectsRoute
   ServicesRoute: typeof ServicesRoute
+  TeamRoute: typeof TeamRoute
   ToolsRoute: typeof ToolsRoute
 }
 
@@ -193,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/tools'
       fullPath: '/tools'
       preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -237,13 +244,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/authors': {
-      id: '/authors'
-      path: '/authors'
-      fullPath: '/authors'
-      preLoaderRoute: typeof AuthorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -280,13 +280,13 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   AuthRoute: AuthRoute,
-  AuthorsRoute: AuthorsRoute,
   CoursesRoute: CoursesRoute,
   DashboardRoute: DashboardRoute,
   LabsRoute: LabsRoute,
   PricingRoute: PricingRoute,
   ProjectsRoute: ProjectsRoute,
   ServicesRoute: ServicesRoute,
+  TeamRoute: TeamRoute,
   ToolsRoute: ToolsRoute,
 }
 export const routeTree = rootRouteImport
