@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Shield, Terminal, Bug, Trophy, Briefcase, GraduationCap, Zap, Lock } from "lucide-react";
+import { ArrowRight, Shield, Terminal, Bug, Trophy, Briefcase, GraduationCap, Zap, Lock, Linkedin, Youtube, Facebook, Github, Twitter, MessageCircle, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SiteLayout } from "@/components/site/SiteLayout";
