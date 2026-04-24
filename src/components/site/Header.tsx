@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 const nav = [
   { to: "/courses", label: "Learn" },
   { to: "/labs", label: "Labs" },
+  { to: "/leaderboard", label: "Leaderboard" },
   { to: "/projects", label: "Projects" },
   { to: "/tools", label: "Tools" },
   { to: "/services", label: "Services" },
