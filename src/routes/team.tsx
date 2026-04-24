@@ -1,8 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Github, Globe, Linkedin, Twitter, Users, Bug, Shield } from "lucide-react";
 
 const sourovAvatar = "https://mdrafiuzzamansourov.lovable.app/assets/profile-B2ToFRoX.png";
@@ -161,92 +159,93 @@ function TeamPage() {
         </div>
 
         <h2 className="text-2xl font-bold mt-16 mb-4">Meet the team</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {team.map((a) => (
-            <article
-              key={a.handle}
-              className={`rounded-lg border bg-card p-6 transition-colors ${
-                a.featured
-                  ? "border-terminal/50 hover:border-terminal md:col-span-2 ring-1 ring-terminal/20"
-                  : "border-border hover:border-primary/40"
-              }`}
-            >
-              <div className="flex items-start gap-4">
-                {a.avatar ? (
-                  <Avatar className="h-9 w-9 shrink-0 border border-terminal/40">
-                    <AvatarImage src={a.avatar} alt={a.name} className="object-cover" />
-                    <AvatarFallback className="font-mono text-xs">{a.handle.slice(0, 2)}</AvatarFallback>
-                  </Avatar>
-                ) : (
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-primary/40 bg-primary/10 text-terminal font-mono text-sm">
-                    {a.handle.slice(0, 2)}
-                  </div>
-                )}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-lg font-semibold truncate">{a.name}</h3>
-                    <span className="font-mono text-xs text-terminal">@{a.handle}</span>
-                    {a.featured && (
-                      <Badge className="font-mono text-xs bg-terminal/15 text-terminal border-terminal/40 hover:bg-terminal/20">
-                        Founder
-                      </Badge>
-                    )}
-                  </div>
-                  <p className="text-sm text-muted-foreground">{a.role}</p>
-                  <Badge variant="outline" className="mt-2 font-mono text-xs border-primary/40 text-terminal">
-                    {a.focus}
-                  </Badge>
-                  <p className="mt-3 text-sm text-foreground/80">{a.bio}</p>
-                  <div className="mt-4 flex items-center justify-between flex-wrap gap-3">
-                    <div className="flex gap-4 text-xs font-mono text-muted-foreground">
-                      <span>courses: <span className="text-terminal">{a.courses}</span></span>
-                      <span>labs: <span className="text-terminal">{a.labs}</span></span>
-                      <span>rep: <span className="text-terminal">{a.rep.toLocaleString()}</span></span>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {team.map((a) => {
+            const portfolioUrl = a.links?.website ?? a.links?.github ?? a.links?.linkedin;
+            return (
+              <article
+                key={a.handle}
+                className="group relative flex flex-col rounded-lg border border-terminal/30 bg-card p-4 transition-all hover:border-terminal hover:shadow-[0_0_24px_-6px_var(--terminal-glow)]"
+              >
+                <div className="relative aspect-square overflow-hidden rounded-md border border-terminal/40 bg-muted">
+                  {a.avatar ? (
+                    <img
+                      src={a.avatar}
+                      alt={a.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center font-mono text-4xl text-terminal">
+                      {a.handle.slice(0, 2).toUpperCase()}
                     </div>
-                    <div className="flex items-center gap-3 text-muted-foreground">
-                      {a.links?.github && (
-                        <a href={a.links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-                          <Github className="h-4 w-4 hover:text-terminal transition-colors" />
-                        </a>
-                      )}
-                      {a.links?.linkedin && (
-                        <a href={a.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                          <Linkedin className="h-4 w-4 hover:text-terminal transition-colors" />
-                        </a>
-                      )}
-                      {a.links?.twitter && (
-                        <a href={a.links.twitter} target="_blank" rel="noreferrer" aria-label="Twitter">
-                          <Twitter className="h-4 w-4 hover:text-terminal transition-colors" />
-                        </a>
-                      )}
-                      {a.links?.website && (
-                        <a href={a.links.website} target="_blank" rel="noreferrer" aria-label="Website">
-                          <Globe className="h-4 w-4 hover:text-terminal transition-colors" />
-                        </a>
-                      )}
-                      {a.links?.bugcrowd && (
-                        <a href={a.links.bugcrowd} target="_blank" rel="noreferrer" aria-label="Bugcrowd">
-                          <Bug className="h-4 w-4 hover:text-terminal transition-colors" />
-                        </a>
-                      )}
-                      {a.links?.hackerone && (
-                        <a href={a.links.hackerone} target="_blank" rel="noreferrer" aria-label="HackerOne">
-                          <Shield className="h-4 w-4 hover:text-terminal transition-colors" />
-                        </a>
-                      )}
-                      {!a.links && (
-                        <>
-                          <Github className="h-4 w-4" />
-                          <Twitter className="h-4 w-4" />
-                          <Globe className="h-4 w-4" />
-                        </>
-                      )}
-                    </div>
-                  </div>
+                  )}
+                  <span className="absolute right-2 top-2 rounded bg-terminal px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary-foreground shadow">
+                    {a.handle}
+                  </span>
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <h3 className="mt-4 text-base font-bold text-terminal">{a.name}</h3>
+                <p className="mt-1 font-mono text-xs text-terminal/80">{a.role}</p>
+                <p className="mt-3 line-clamp-3 text-sm text-foreground/75">{a.bio}</p>
+
+                <div className="mt-3 flex items-center gap-3 text-muted-foreground">
+                  {a.links?.github && (
+                    <a href={a.links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                      <Github className="h-4 w-4 hover:text-terminal transition-colors" />
+                    </a>
+                  )}
+                  {a.links?.linkedin && (
+                    <a href={a.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                      <Linkedin className="h-4 w-4 hover:text-terminal transition-colors" />
+                    </a>
+                  )}
+                  {a.links?.twitter && (
+                    <a href={a.links.twitter} target="_blank" rel="noreferrer" aria-label="Twitter">
+                      <Twitter className="h-4 w-4 hover:text-terminal transition-colors" />
+                    </a>
+                  )}
+                  {a.links?.bugcrowd && (
+                    <a href={a.links.bugcrowd} target="_blank" rel="noreferrer" aria-label="Bugcrowd">
+                      <Bug className="h-4 w-4 hover:text-terminal transition-colors" />
+                    </a>
+                  )}
+                  {a.links?.hackerone && (
+                    <a href={a.links.hackerone} target="_blank" rel="noreferrer" aria-label="HackerOne">
+                      <Shield className="h-4 w-4 hover:text-terminal transition-colors" />
+                    </a>
+                  )}
+                  {a.links?.website && (
+                    <a href={a.links.website} target="_blank" rel="noreferrer" aria-label="Website">
+                      <Globe className="h-4 w-4 hover:text-terminal transition-colors" />
+                    </a>
+                  )}
+                </div>
+
+                <div className="mt-auto pt-4">
+                  {portfolioUrl ? (
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="w-full border-terminal/50 font-mono text-terminal hover:bg-terminal/10 hover:text-terminal"
+                    >
+                      <a href={portfolioUrl} target="_blank" rel="noreferrer">
+                        See Portfolio
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button
+                      variant="outline"
+                      disabled
+                      className="w-full border-border font-mono text-muted-foreground"
+                    >
+                      See Portfolio
+                    </Button>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         <div className="mt-16 rounded-lg border border-border bg-card p-8 text-center">
