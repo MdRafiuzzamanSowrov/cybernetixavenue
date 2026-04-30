@@ -20,7 +20,7 @@ export const Route = createFileRoute("/tools")({
   component: ToolsPage,
 });
 
-const categories = ["All", "Recon", "Exploitation", "Web", "Network", "Wireless", "Forensics", "Cracking", "Defensive"];
+const categories = ["All", "Recon", "Exploitation", "Web", "Network", "Wireless", "Forensics", "Cracking", "Defensive", "CTF"];
 
 const tools = [
   { name: "nmap", category: "Recon", desc: "Industry-standard network scanner & service enumeration.", icon: <Network />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/nmap/nmap" },
