@@ -59,6 +59,32 @@ const tools = [
   { name: "Sliver", category: "Exploitation", desc: "Cross-platform adversary emulation & red team C2 framework.", icon: <ShieldAlert />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/BishopFox/sliver" },
   { name: "Kismet", category: "Wireless", desc: "Wireless network & device detector, sniffer, wardriving tool & WIDS.", icon: <Wifi />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/kismetwireless/kismet" },
   { name: "Hydra", category: "Cracking", desc: "Parallelized network login cracker supporting 50+ protocols.", icon: <Lock />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/vanhauser-thc/thc-hydra" },
+
+  // ===== CTF-focused tools =====
+  { name: "CyberChef", category: "CTF", desc: "The cyber swiss army knife — encoding, encryption & data analysis in browser.", icon: <Wrench />, license: "Open source", platform: "Web / Cross-platform", repo: "https://github.com/gchq/CyberChef" },
+  { name: "pwntools", category: "CTF", desc: "CTF framework & exploit dev library for binary exploitation in Python.", icon: <TerminalIcon />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/Gallopsled/pwntools" },
+  { name: "GEF", category: "CTF", desc: "GDB Enhanced Features — modern GDB plugin for exploit devs & reversers.", icon: <Cpu />, license: "Open source", platform: "Linux", repo: "https://github.com/hugsy/gef" },
+  { name: "pwndbg", category: "CTF", desc: "GDB plugin that makes debugging suck less — for pwning & reversing.", icon: <Cpu />, license: "Open source", platform: "Linux", repo: "https://github.com/pwndbg/pwndbg" },
+  { name: "angr", category: "CTF", desc: "Python framework for analyzing binaries — symbolic execution & more.", icon: <Cpu />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/angr/angr" },
+  { name: "ROPgadget", category: "CTF", desc: "Search ROP/JOP gadgets in binaries for exploit chain construction.", icon: <ShieldAlert />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/JonathanSalwan/ROPgadget" },
+  { name: "one_gadget", category: "CTF", desc: "Find one-shot RCE gadgets in libc — staple of pwn challenges.", icon: <ShieldAlert />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/david942j/one_gadget" },
+  { name: "RsaCtfTool", category: "CTF", desc: "Recover RSA private keys from public keys via known attacks (crypto challs).", icon: <Lock />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/RsaCtfTool/RsaCtfTool" },
+  { name: "stegsolve", category: "CTF", desc: "Steganography solver — image plane analysis for stego challenges.", icon: <Eye />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/eugenekolo/sec-tools/tree/master/stego/stegsolve" },
+  { name: "zsteg", category: "CTF", desc: "Detect stego data in PNG/BMP files — LSB, ZLIB & more.", icon: <Eye />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/zed-0xff/zsteg" },
+  { name: "steghide", category: "CTF", desc: "Hide & extract data in JPEG/BMP/WAV/AU files — classic stego tool.", icon: <Eye />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/StefanoDeVuono/steghide" },
+  { name: "binwalk", category: "CTF", desc: "Firmware/file analysis & extraction — essential for forensics challenges.", icon: <Search />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/ReFirmLabs/binwalk" },
+  { name: "foremost", category: "CTF", desc: "File carving by header/footer — recover hidden files from disk images.", icon: <Database />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/korczis/foremost" },
+  { name: "exiftool", category: "CTF", desc: "Read/write metadata from images, docs, audio — flag-hunting essential.", icon: <Search />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/exiftool/exiftool" },
+  { name: "PNGCheck", category: "CTF", desc: "Verify integrity of PNG files & spot tampering in stego challenges.", icon: <Wrench />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/Changaco/pngcheck" },
+  { name: "pwninit", category: "CTF", desc: "Auto-set up pwn challenge directory — patches libc, binary perms, scripts.", icon: <TerminalIcon />, license: "Open source", platform: "Linux", repo: "https://github.com/io12/pwninit" },
+  { name: "Cutter", category: "CTF", desc: "Free GUI reverse engineering platform powered by Rizin — RE challenges.", icon: <Cpu />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/rizinorg/cutter" },
+  { name: "dnSpy", category: "CTF", desc: ".NET assembly debugger & decompiler — for RE on Windows binaries.", icon: <Cpu />, license: "Open source", platform: "Windows", repo: "https://github.com/dnSpyEx/dnSpy" },
+  { name: "apktool", category: "CTF", desc: "Reverse engineer Android APKs — decode resources & rebuild.", icon: <Wrench />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/iBotPeaches/Apktool" },
+  { name: "feroxbuster", category: "CTF", desc: "Fast Rust-based content discovery for web CTF recon.", icon: <Search />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/epi052/feroxbuster" },
+  { name: "gobuster", category: "CTF", desc: "Brute-force URIs, DNS subdomains & vhosts — Go-powered web recon.", icon: <Search />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/OJ/gobuster" },
+  { name: "PayloadsAllTheThings", category: "CTF", desc: "Massive payload & bypass cheat-sheet repo — CTF lifesaver.", icon: <ShieldAlert />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/swisskyrepo/PayloadsAllTheThings" },
+  { name: "SecLists", category: "CTF", desc: "Collection of wordlists for security testing — fuzzing, brute force, recon.", icon: <Database />, license: "Open source", platform: "Cross-platform", repo: "https://github.com/danielmiessler/SecLists" },
+  { name: "ctf-tools", category: "CTF", desc: "Install scripts for hundreds of CTF tools — bootstrap your toolbox fast.", icon: <Wrench />, license: "Open source", platform: "Linux", repo: "https://github.com/zardus/ctf-tools" },
 ];
 
 const catColor: Record<string, string> = {
