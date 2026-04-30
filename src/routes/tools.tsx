@@ -96,6 +96,7 @@ const catColor: Record<string, string> = {
   Forensics: "border-chart-2/40 text-chart-2",
   Cracking: "border-destructive/40 text-destructive",
   Defensive: "border-success/40 text-success",
+  CTF: "border-chart-2/40 text-chart-2",
 };
 
 function ToolsPage() {
