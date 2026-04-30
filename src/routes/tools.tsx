@@ -110,7 +110,9 @@ function ToolsPage() {
                 asChild
                 className="mt-3 justify-start text-terminal hover:text-terminal hover:bg-primary/10 -ml-2"
               >
-                <Link to="/pricing">$ man {t.name} →</Link>
+                <a href={t.repo} target="_blank" rel="noreferrer">
+                  <Github /> $ git clone {t.name} →
+                </a>
               </Button>
             </article>
           ))}
