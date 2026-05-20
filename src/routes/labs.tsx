@@ -1,39 +1,78 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Badge } from "@/components/ui/badge";
-import { Flag, Trophy } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Flag, Trophy, ExternalLink, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/labs")({
   head: () => ({
     meta: [
       { title: "CTF Labs — Cybernetix_Avenue" },
-      { name: "description", content: "Hands-on capture-the-flag challenges across web, pwn, crypto, and forensics. Submit flags, climb the leaderboard." },
+      { name: "description", content: "Hundreds of hands-on capture-the-flag challenges across web, pwn, crypto, forensics, stego and reverse engineering." },
       { property: "og:title", content: "CTF Labs — Cybernetix_Avenue" },
-      { property: "og:description", content: "Hundreds of CTF challenges with server-side flag validation and global leaderboards." },
+      { property: "og:description", content: "Real CTF challenges sourced from competitions worldwide. Download, solve, submit." },
     ],
   }),
   component: LabsPage,
 });
 
-const challenges = [
-  { name: "Auth Bypass Classic", category: "Web", difficulty: "Easy", points: 100, solves: 4821 },
-  { name: "JWT None Algorithm", category: "Web", difficulty: "Easy", points: 150, solves: 3240 },
-  { name: "Format String Madness", category: "Pwn", difficulty: "Hard", points: 500, solves: 412 },
-  { name: "RSA Small Exponent", category: "Crypto", difficulty: "Medium", points: 300, solves: 1108 },
-  { name: "PCAP Hunter", category: "Forensics", difficulty: "Medium", points: 250, solves: 1654 },
-  { name: "SSRF to RCE", category: "Web", difficulty: "Hard", points: 600, solves: 287 },
-  { name: "Buffer Overflow Basics", category: "Pwn", difficulty: "Easy", points: 150, solves: 2890 },
-  { name: "Stego Lite", category: "Misc", difficulty: "Easy", points: 100, solves: 5102 },
-  { name: "Kerberoasting Lab", category: "Network", difficulty: "Medium", points: 350, solves: 942 },
-];
+type Challenge = {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  category: string;
+  difficulty: string;
+  points: number;
+  file_url: string | null;
+};
 
 const diffColor: Record<string, string> = {
-  Easy: "text-success border-success/40",
-  Medium: "text-warning border-warning/40",
-  Hard: "text-destructive border-destructive/40",
+  easy: "text-success border-success/40",
+  medium: "text-warning border-warning/40",
+  hard: "text-destructive border-destructive/40",
 };
 
 function LabsPage() {
+  const [items, setItems] = useState<Challenge[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState<string>("all");
+
+  useEffect(() => {
+    (async () => {
+      const { data, error } = await supabase
+        .from("ctf_challenges")
+        .select("id,title,slug,description,category,difficulty,points,file_url")
+        .eq("is_active", true)
+        .order("category", { ascending: true })
+        .order("title", { ascending: true })
+        .limit(1000);
+      if (!error && data) setItems(data as Challenge[]);
+      setLoading(false);
+    })();
+  }, []);
+
+  const categories = useMemo(() => {
+    const s = new Set(items.map((i) => i.category));
+    return ["all", ...Array.from(s).sort()];
+  }, [items]);
+
+  const filtered = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    return items.filter((i) => {
+      if (cat !== "all" && i.category !== cat) return false;
+      if (!term) return true;
+      return (
+        i.title.toLowerCase().includes(term) ||
+        i.description.toLowerCase().includes(term) ||
+        i.category.toLowerCase().includes(term)
+      );
+    });
+  }, [items, q, cat]);
+
   return (
     <SiteLayout>
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
@@ -42,10 +81,10 @@ function LabsPage() {
             <p className="font-mono text-xs text-terminal mb-3">$ nmap -p- challenges</p>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">CTF Labs</h1>
             <p className="mt-3 text-muted-foreground">
-              Real challenges. Server-validated flags. No hand-holding.
+              {items.length} real challenges sourced from competitions worldwide. Download the files, solve, and submit.
             </p>
           </div>
-          <Link to="/pricing" className="rounded-lg border border-border bg-card px-5 py-3 hover:border-primary/40 transition-colors">
+          <Link to="/leaderboard" className="rounded-lg border border-border bg-card px-5 py-3 hover:border-primary/40 transition-colors">
             <div className="flex items-center gap-2 text-sm">
               <Trophy className="h-4 w-4 text-terminal" />
               <span>View leaderboard →</span>
@@ -53,27 +92,66 @@ function LabsPage() {
           </Link>
         </div>
 
-        <div className="mt-10 rounded-lg border border-border bg-card overflow-hidden">
-          <div className="grid grid-cols-12 gap-4 px-6 py-3 bg-muted/30 text-xs font-mono uppercase tracking-wider text-muted-foreground">
-            <div className="col-span-5">Challenge</div>
-            <div className="col-span-2">Category</div>
-            <div className="col-span-2">Difficulty</div>
-            <div className="col-span-1 text-right">Pts</div>
-            <div className="col-span-2 text-right">Solves</div>
+        <div className="mt-8 flex flex-wrap gap-3 items-center">
+          <Input
+            placeholder="Search challenges…"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            className="max-w-xs"
+          />
+          <div className="flex flex-wrap gap-2">
+            {categories.map((c) => (
+              <button
+                key={c}
+                onClick={() => setCat(c)}
+                className={`px-3 py-1.5 rounded-md border text-xs font-mono uppercase tracking-wider transition-colors ${
+                  cat === c
+                    ? "border-terminal/60 bg-terminal/10 text-terminal"
+                    : "border-border hover:border-primary/40 text-muted-foreground"
+                }`}
+              >
+                {c}
+              </button>
+            ))}
           </div>
-          {challenges.map((c) => (
-            <div key={c.name} className="grid grid-cols-12 gap-4 px-6 py-4 border-t border-border/60 hover:bg-muted/20 transition-colors items-center">
-              <div className="col-span-5 flex items-center gap-3">
-                <Flag className="h-4 w-4 text-terminal shrink-0" />
-                <span className="font-medium">{c.name}</span>
-              </div>
-              <div className="col-span-2"><Badge variant="outline" className="font-mono text-xs">{c.category}</Badge></div>
-              <div className="col-span-2"><Badge variant="outline" className={`font-mono text-xs ${diffColor[c.difficulty]}`}>{c.difficulty}</Badge></div>
-              <div className="col-span-1 text-right font-mono text-terminal">{c.points}</div>
-              <div className="col-span-2 text-right font-mono text-xs text-muted-foreground">{c.solves.toLocaleString()}</div>
-            </div>
-          ))}
+          <span className="text-xs text-muted-foreground ml-auto">{filtered.length} shown</span>
         </div>
+
+        {loading ? (
+          <div className="mt-12 flex items-center justify-center text-muted-foreground">
+            <Loader2 className="h-5 w-5 animate-spin mr-2" /> Loading challenges…
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filtered.map((c) => (
+              <div
+                key={c.id}
+                className="rounded-lg border border-border bg-card p-5 hover:border-primary/40 transition-colors flex flex-col"
+              >
+                <div className="flex items-start gap-2 mb-2">
+                  <Flag className="h-4 w-4 text-terminal shrink-0 mt-1" />
+                  <h3 className="font-semibold leading-snug">{c.title}</h3>
+                </div>
+                <div className="flex flex-wrap gap-2 mb-3">
+                  <Badge variant="outline" className="font-mono text-[10px] uppercase">{c.category}</Badge>
+                  <Badge variant="outline" className={`font-mono text-[10px] uppercase ${diffColor[c.difficulty] ?? ""}`}>{c.difficulty}</Badge>
+                  <Badge variant="outline" className="font-mono text-[10px] text-terminal">{c.points} pts</Badge>
+                </div>
+                <p className="text-sm text-muted-foreground flex-1">{c.description}</p>
+                {c.file_url && (
+                  <a
+                    href={c.file_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono text-terminal hover:underline"
+                  >
+                    <ExternalLink className="h-3 w-3" /> Download / View files
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     </SiteLayout>
   );
