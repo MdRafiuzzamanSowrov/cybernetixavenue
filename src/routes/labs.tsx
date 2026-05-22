@@ -3,8 +3,11 @@ import { useEffect, useMemo, useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Flag, Trophy, ExternalLink, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Flag, Trophy, ExternalLink, Loader2, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/labs")({
   head: () => ({
@@ -26,6 +29,7 @@ type Challenge = {
   category: string;
   difficulty: string;
   points: number;
+  flag: string;
   file_url: string | null;
 };
 
@@ -36,16 +40,20 @@ const diffColor: Record<string, string> = {
 };
 
 function LabsPage() {
+  const { user } = useAuth();
   const [items, setItems] = useState<Challenge[]>([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string>("all");
+  const [flagInputs, setFlagInputs] = useState<Record<string, string>>({});
+  const [submitting, setSubmitting] = useState<Record<string, boolean>>({});
+  const [solved, setSolved] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     (async () => {
       const { data, error } = await supabase
         .from("ctf_challenges")
-        .select("id,title,slug,description,category,difficulty,points,file_url")
+        .select("id,title,slug,description,category,difficulty,points,flag,file_url")
         .eq("is_active", true)
         .order("category", { ascending: true })
         .order("title", { ascending: true })
@@ -54,6 +62,21 @@ function LabsPage() {
       setLoading(false);
     })();
   }, []);
+
+  useEffect(() => {
+    if (!user) {
+      setSolved(new Set());
+      return;
+    }
+    (async () => {
+      const { data } = await supabase
+        .from("flag_submissions")
+        .select("lab_slug")
+        .eq("user_id", user.id)
+        .eq("is_correct", true);
+      if (data) setSolved(new Set(data.map((d) => d.lab_slug)));
+    })();
+  }, [user]);
 
   const categories = useMemo(() => {
     const s = new Set(items.map((i) => i.category));
@@ -72,6 +95,40 @@ function LabsPage() {
       );
     });
   }, [items, q, cat]);
+
+  const submitFlag = async (c: Challenge) => {
+    if (!user) {
+      toast.error("Please sign in to submit flags");
+      return;
+    }
+    const submitted = (flagInputs[c.id] ?? "").trim();
+    if (!submitted) {
+      toast.error("Enter a flag first");
+      return;
+    }
+    setSubmitting((s) => ({ ...s, [c.id]: true }));
+    const isCorrect = submitted === c.flag;
+    const { error } = await supabase.from("flag_submissions").insert({
+      user_id: user.id,
+      lab_slug: c.slug,
+      lab_name: c.title,
+      submitted_flag: submitted,
+      is_correct: isCorrect,
+      points_awarded: isCorrect ? c.points : 0,
+    });
+    setSubmitting((s) => ({ ...s, [c.id]: false }));
+    if (error) {
+      toast.error("Submission failed", { description: error.message });
+      return;
+    }
+    if (isCorrect) {
+      toast.success(`Correct! +${c.points} pts`, { description: c.title });
+      setSolved((prev) => new Set(prev).add(c.slug));
+      setFlagInputs((f) => ({ ...f, [c.id]: "" }));
+    } else {
+      toast.error("Incorrect flag", { description: "Keep trying!" });
+    }
+  };
 
   return (
     <SiteLayout>
@@ -123,33 +180,66 @@ function LabsPage() {
           </div>
         ) : (
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filtered.map((c) => (
-              <div
-                key={c.id}
-                className="rounded-lg border border-border bg-card p-5 hover:border-primary/40 transition-colors flex flex-col"
-              >
-                <div className="flex items-start gap-2 mb-2">
-                  <Flag className="h-4 w-4 text-terminal shrink-0 mt-1" />
-                  <h3 className="font-semibold leading-snug">{c.title}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2 mb-3">
-                  <Badge variant="outline" className="font-mono text-[10px] uppercase">{c.category}</Badge>
-                  <Badge variant="outline" className={`font-mono text-[10px] uppercase ${diffColor[c.difficulty] ?? ""}`}>{c.difficulty}</Badge>
-                  <Badge variant="outline" className="font-mono text-[10px] text-terminal">{c.points} pts</Badge>
-                </div>
-                <p className="text-sm text-muted-foreground flex-1">{c.description}</p>
-                {c.file_url && (
-                  <a
-                    href={c.file_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono text-terminal hover:underline"
+            {filtered.map((c) => {
+              const isSolved = solved.has(c.slug);
+              return (
+                <div
+                  key={c.id}
+                  className={`rounded-lg border p-5 transition-colors flex flex-col ${
+                    isSolved ? "border-success/50 bg-success/5" : "border-border bg-card hover:border-primary/40"
+                  }`}
+                >
+                  <div className="flex items-start gap-2 mb-2">
+                    {isSolved ? (
+                      <CheckCircle2 className="h-4 w-4 text-success shrink-0 mt-1" />
+                    ) : (
+                      <Flag className="h-4 w-4 text-terminal shrink-0 mt-1" />
+                    )}
+                    <h3 className="font-semibold leading-snug">{c.title}</h3>
+                  </div>
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    <Badge variant="outline" className="font-mono text-[10px] uppercase">{c.category}</Badge>
+                    <Badge variant="outline" className={`font-mono text-[10px] uppercase ${diffColor[c.difficulty] ?? ""}`}>{c.difficulty}</Badge>
+                    <Badge variant="outline" className="font-mono text-[10px] text-terminal">{c.points} pts</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground flex-1">{c.description}</p>
+                  {c.file_url && (
+                    <a
+                      href={c.file_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono text-terminal hover:underline"
+                    >
+                      <ExternalLink className="h-3 w-3" /> Download / View files
+                    </a>
+                  )}
+
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      submitFlag(c);
+                    }}
+                    className="mt-4 flex gap-2"
                   >
-                    <ExternalLink className="h-3 w-3" /> Download / View files
-                  </a>
-                )}
-              </div>
-            ))}
+                    <Input
+                      placeholder={isSolved ? "Solved ✓" : "flag{...}"}
+                      value={flagInputs[c.id] ?? ""}
+                      onChange={(e) => setFlagInputs((f) => ({ ...f, [c.id]: e.target.value }))}
+                      disabled={isSolved || submitting[c.id]}
+                      className="font-mono text-xs h-9"
+                    />
+                    <Button
+                      type="submit"
+                      size="sm"
+                      disabled={isSolved || submitting[c.id]}
+                      className="shrink-0"
+                    >
+                      {submitting[c.id] ? <Loader2 className="h-3 w-3 animate-spin" /> : "Submit"}
+                    </Button>
+                  </form>
+                </div>
+              );
+            })}
           </div>
         )}
       </section>
