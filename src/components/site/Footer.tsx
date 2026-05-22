@@ -15,7 +15,6 @@ export function Footer() {
         <FooterCol title="Platform" links={[
           { to: "/courses", label: "Courses" },
           { to: "/labs", label: "CTF Labs" },
-          { to: "/projects", label: "Projects" },
           { to: "/tools", label: "Tools" },
         ]} />
         <FooterCol title="Services" links={[
