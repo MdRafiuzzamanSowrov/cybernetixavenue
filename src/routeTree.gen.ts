@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as ServicesRouteImport } from './routes/services'
-import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LabsRouteImport } from './routes/labs'
@@ -36,11 +35,6 @@ const TeamRoute = TeamRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -99,7 +93,6 @@ export interface FileRoutesByFullPath {
   '/labs': typeof LabsRoute
   '/leaderboard': typeof LeaderboardRoute
   '/pricing': typeof PricingRoute
-  '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
   '/tools': typeof ToolsRoute
@@ -114,7 +107,6 @@ export interface FileRoutesByTo {
   '/labs': typeof LabsRoute
   '/leaderboard': typeof LeaderboardRoute
   '/pricing': typeof PricingRoute
-  '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
   '/tools': typeof ToolsRoute
@@ -130,7 +122,6 @@ export interface FileRoutesById {
   '/labs': typeof LabsRoute
   '/leaderboard': typeof LeaderboardRoute
   '/pricing': typeof PricingRoute
-  '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
   '/tools': typeof ToolsRoute
@@ -147,7 +138,6 @@ export interface FileRouteTypes {
     | '/labs'
     | '/leaderboard'
     | '/pricing'
-    | '/projects'
     | '/services'
     | '/team'
     | '/tools'
@@ -162,7 +152,6 @@ export interface FileRouteTypes {
     | '/labs'
     | '/leaderboard'
     | '/pricing'
-    | '/projects'
     | '/services'
     | '/team'
     | '/tools'
@@ -177,7 +166,6 @@ export interface FileRouteTypes {
     | '/labs'
     | '/leaderboard'
     | '/pricing'
-    | '/projects'
     | '/services'
     | '/team'
     | '/tools'
@@ -193,7 +181,6 @@ export interface RootRouteChildren {
   LabsRoute: typeof LabsRoute
   LeaderboardRoute: typeof LeaderboardRoute
   PricingRoute: typeof PricingRoute
-  ProjectsRoute: typeof ProjectsRoute
   ServicesRoute: typeof ServicesRoute
   TeamRoute: typeof TeamRoute
   ToolsRoute: typeof ToolsRoute
@@ -220,13 +207,6 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -305,7 +285,6 @@ const rootRouteChildren: RootRouteChildren = {
   LabsRoute: LabsRoute,
   LeaderboardRoute: LeaderboardRoute,
   PricingRoute: PricingRoute,
-  ProjectsRoute: ProjectsRoute,
   ServicesRoute: ServicesRoute,
   TeamRoute: TeamRoute,
   ToolsRoute: ToolsRoute,
@@ -313,3 +292,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
