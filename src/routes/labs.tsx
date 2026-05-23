@@ -50,10 +50,9 @@ function LabsPage() {
 
   useEffect(() => {
     (async () => {
-      const { data, error } = await supabase
-        .from("ctf_challenges")
-        .select("id,title,slug,description,category,difficulty,points,flag,file_url")
-        .eq("is_active", true)
+      const { data, error } = await (supabase as any)
+        .from("ctf_challenges_public")
+        .select("id,title,slug,description,category,difficulty,points,file_url")
         .order("category", { ascending: true })
         .order("title", { ascending: true })
         .limit(1000);
