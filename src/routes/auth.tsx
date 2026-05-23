@@ -23,7 +23,14 @@ export const Route = createFileRoute("/auth")({
 
 const signUpSchema = z.object({
   email: z.string().trim().email({ message: "Invalid email" }).max(255),
-  password: z.string().min(8, { message: "Password must be at least 8 characters" }).max(72),
+  password: z
+    .string()
+    .min(8, { message: "Password must be at least 8 characters" })
+    .max(72)
+    .regex(/[A-Z]/, { message: "Password must contain at least one uppercase letter" })
+    .regex(/[a-z]/, { message: "Password must contain at least one lowercase letter" })
+    .regex(/[0-9]/, { message: "Password must contain at least one number" })
+    .regex(/[^A-Za-z0-9]/, { message: "Password must contain at least one special character" }),
   username: z.string().trim().min(2).max(40).regex(/^[a-zA-Z0-9_.-]+$/, { message: "Letters, numbers, _ . - only" }),
 });
 
