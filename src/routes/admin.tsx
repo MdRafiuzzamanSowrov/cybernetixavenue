@@ -285,7 +285,6 @@ function AdminPage() {
                     <tr key={s.id} className="hover:bg-muted/20">
                       <td className="p-3 font-mono text-xs">@{p?.username ?? s.user_id.slice(0, 8)}</td>
                       <td className="p-3">{s.lab_name}</td>
-                      <td className="p-3 font-mono text-xs text-muted-foreground truncate max-w-[200px]">{s.submitted_flag}</td>
                       <td className="p-3">
                         {s.is_correct ? (
                           <span className="font-mono text-xs text-terminal">✓ +{s.points_awarded}</span>
