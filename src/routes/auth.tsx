@@ -144,6 +144,9 @@ function AuthPage() {
                 <div>
                   <Label htmlFor="su-password">Password</Label>
                   <Input id="su-password" name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" />
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Must be 8+ chars with uppercase, lowercase, number, and special character.
+                  </p>
                 </div>
                 <Button type="submit" className="w-full font-mono" disabled={busy}>
                   {busy ? "..." : "Create account →"}
