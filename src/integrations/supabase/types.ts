@@ -70,7 +70,6 @@ export type Database = {
           lab_name: string
           lab_slug: string
           points_awarded: number
-          submitted_flag: string
           user_id: string
         }
         Insert: {
@@ -80,7 +79,6 @@ export type Database = {
           lab_name: string
           lab_slug: string
           points_awarded?: number
-          submitted_flag: string
           user_id: string
         }
         Update: {
@@ -90,7 +88,6 @@ export type Database = {
           lab_name?: string
           lab_slug?: string
           points_awarded?: number
-          submitted_flag?: string
           user_id?: string
         }
         Relationships: []
