@@ -160,7 +160,48 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      ctf_challenges_public: {
+        Row: {
+          category: string | null
+          created_at: string | null
+          description: string | null
+          difficulty: string | null
+          file_url: string | null
+          id: string | null
+          is_active: boolean | null
+          points: number | null
+          slug: string | null
+          title: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          difficulty?: string | null
+          file_url?: string | null
+          id?: string | null
+          is_active?: boolean | null
+          points?: number | null
+          slug?: string | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          difficulty?: string | null
+          file_url?: string | null
+          id?: string | null
+          is_active?: boolean | null
+          points?: number | null
+          slug?: string | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {
@@ -169,6 +210,13 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      submit_flag: {
+        Args: { _slug: string; _submitted_flag: string }
+        Returns: {
+          is_correct: boolean
+          points_awarded: number
+        }[]
       }
     }
     Enums: {
