@@ -35,7 +35,7 @@ interface SubmissionRow {
   id: string;
   user_id: string;
   lab_name: string;
-  submitted_flag: string;
+  
   is_correct: boolean;
   points_awarded: number;
   created_at: string;
