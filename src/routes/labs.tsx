@@ -105,20 +105,17 @@ function LabsPage() {
       return;
     }
     setSubmitting((s) => ({ ...s, [c.id]: true }));
-    const isCorrect = submitted === c.flag;
-    const { error } = await supabase.from("flag_submissions").insert({
-      user_id: user.id,
-      lab_slug: c.slug,
-      lab_name: c.title,
-      
-      is_correct: isCorrect,
-      points_awarded: isCorrect ? c.points : 0,
+    const { data, error } = await (supabase as any).rpc("submit_flag", {
+      _slug: c.slug,
+      _submitted_flag: submitted,
     });
     setSubmitting((s) => ({ ...s, [c.id]: false }));
     if (error) {
       toast.error("Submission failed", { description: error.message });
       return;
     }
+    const result = Array.isArray(data) ? data[0] : data;
+    const isCorrect = !!result?.is_correct;
     if (isCorrect) {
       toast.success(`Correct! +${c.points} pts`, { description: c.title });
       setSolved((prev) => new Set(prev).add(c.slug));
