@@ -112,7 +112,7 @@ function LabsPage() {
       user_id: user.id,
       lab_slug: c.slug,
       lab_name: c.title,
-      submitted_flag: submitted,
+      
       is_correct: isCorrect,
       points_awarded: isCorrect ? c.points : 0,
     });
