@@ -29,7 +29,6 @@ type Challenge = {
   category: string;
   difficulty: string;
   points: number;
-  flag: string;
   file_url: string | null;
 };
 
