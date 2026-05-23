@@ -273,7 +273,6 @@ function AdminPage() {
                 <tr>
                   <th className="text-left p-3">User</th>
                   <th className="text-left p-3">Lab</th>
-                  <th className="text-left p-3">Flag</th>
                   <th className="text-left p-3">Result</th>
                   <th className="text-left p-3">When</th>
                 </tr>
