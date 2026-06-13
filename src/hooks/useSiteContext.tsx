@@ -11,19 +11,9 @@ const ACADEMY_PATHS = [
 ];
 
 /**
- * Returns true when the user is on the academy subdomain
- * (academy.*) or visiting an academy-scoped route.
+ * Returns true when the user is in the academy section of the site.
  */
 export function useIsAcademy() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-
-  const hostIsAcademy =
-    typeof window !== "undefined" &&
-    window.location.hostname.toLowerCase().startsWith("academy.");
-
-  const pathIsAcademy = ACADEMY_PATHS.some(
-    (p) => pathname === p || pathname.startsWith(`${p}/`),
-  );
-
-  return hostIsAcademy || pathIsAcademy;
+  return ACADEMY_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
