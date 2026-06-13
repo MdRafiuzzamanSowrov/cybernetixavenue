@@ -12,21 +12,23 @@ export function Footer() {
             Learn offense. Practice defense. Earn from real-world impact.
           </p>
         </div>
-        <FooterCol title="Platform" links={[
+        <FooterCol title="Academy" links={[
+          { to: "/academy", label: "Academy Home" },
           { to: "/courses", label: "Courses" },
           { to: "/labs", label: "CTF Labs" },
-          { to: "/tools", label: "Tools" },
+          { to: "/leaderboard", label: "Leaderboard" },
         ]} />
         <FooterCol title="Services" links={[
           { to: "/services", label: "VAPT" },
           { to: "/services", label: "Pentest" },
-          { to: "/services", label: "Training" },
           { to: "/services", label: "Consulting" },
+          { to: "/clients", label: "Clients" },
         ]} />
         <FooterCol title="Company" links={[
           { to: "/about", label: "About" },
           { to: "/team", label: "Team" },
-          { to: "/pricing", label: "Pricing" },
+          { to: "/partners", label: "Partners" },
+          { to: "/contact", label: "Contact" },
         ]} />
       </div>
       <div className="border-t border-border/60">
