@@ -2,26 +2,44 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { useIsAcademy } from "@/hooks/useSiteContext";
 
-const nav = [
-  { to: "/courses", label: "Learn" },
+const serviceNav = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/services", label: "Services" },
+  { to: "/academy", label: "Academy" },
+  { to: "/clients", label: "Clients" },
+  { to: "/partners", label: "Partners" },
+  { to: "/blog", label: "Blog" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+const academyNav = [
+  { to: "/academy", label: "Home" },
+  { to: "/courses", label: "Courses" },
+  { to: "/instructors", label: "Instructors" },
   { to: "/labs", label: "Labs" },
   { to: "/leaderboard", label: "Leaderboard" },
-  { to: "/tools", label: "Tools" },
-  { to: "/services", label: "Services" },
-  { to: "/team", label: "Team" },
+  { to: "/blog", label: "Blog" },
+  { to: "/verify", label: "Verify" },
+  { to: "/achievements", label: "Achievements" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 export function Header() {
   const { user, isAdmin, signOut } = useAuth();
   const navigate = useNavigate();
+  const isAcademy = useIsAcademy();
+  const nav = isAcademy ? academyNav : serviceNav;
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link to={isAcademy ? "/academy" : "/"} className="flex items-center gap-2 group">
           <span className="font-mono text-sm font-semibold tracking-tight">
-            Cybernetix<span className="text-terminal">_Avenue</span>
+            Cybernetix<span className="text-terminal">_{isAcademy ? "Academy" : "Avenue"}</span>
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-1">
@@ -29,8 +47,9 @@ export function Header() {
             <Link
               key={item.to}
               to={item.to}
-              className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
-              activeProps={{ className: "px-3 py-2 text-sm text-foreground rounded-md bg-muted/60" }}
+              className="px-2.5 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
+              activeProps={{ className: "px-2.5 py-2 text-sm text-foreground rounded-md bg-muted/60" }}
+              activeOptions={{ exact: item.to === "/" || item.to === "/academy" }}
             >
               {item.label}
             </Link>
