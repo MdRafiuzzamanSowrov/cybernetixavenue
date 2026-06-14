@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
-import { LogOut, ArrowLeft } from "lucide-react";
+import { LogOut, ArrowLeft, GraduationCap, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAcademy } from "@/hooks/useSiteContext";
