@@ -62,6 +62,30 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <div className="hidden sm:flex items-center rounded-md border border-border bg-muted/30 p-0.5 font-mono text-xs">
+            <button
+              type="button"
+              onClick={() => navigate({ to: "/" })}
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-sm transition-colors ${
+                !isAcademy ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+              }`}
+              aria-pressed={!isAcademy}
+            >
+              <Briefcase className="h-3.5 w-3.5" />
+              Service
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate({ to: "/academy" })}
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-sm transition-colors ${
+                isAcademy ? "bg-background text-terminal shadow-sm" : "text-muted-foreground hover:text-foreground"
+              }`}
+              aria-pressed={isAcademy}
+            >
+              <GraduationCap className="h-3.5 w-3.5" />
+              Academy
+            </button>
+          </div>
           {user ? (
             <>
               {isAdmin && (
