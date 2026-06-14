@@ -11,7 +11,6 @@ const serviceNav = [
   { to: "/academy", label: "Academy" },
   { to: "/clients", label: "Clients" },
   { to: "/partners", label: "Partners" },
-  { to: "/blog", label: "Blog" },
   { to: "/gallery", label: "Gallery" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -22,9 +21,6 @@ const academyNav = [
   { to: "/instructors", label: "Instructors" },
   { to: "/labs", label: "Labs" },
   { to: "/leaderboard", label: "Leaderboard" },
-  { to: "/blog", label: "Blog" },
-  { to: "/verify", label: "Verify" },
-  { to: "/achievements", label: "Achievements" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
