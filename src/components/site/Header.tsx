@@ -11,7 +11,6 @@ const serviceNav = [
   { to: "/academy", label: "Academy" },
   { to: "/clients", label: "Clients" },
   { to: "/partners", label: "Partners" },
-  { to: "/blog", label: "Blog" },
   { to: "/gallery", label: "Gallery" },
   { to: "/contact", label: "Contact" },
 ] as const;
