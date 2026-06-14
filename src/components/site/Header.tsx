@@ -31,17 +31,23 @@ const academyNav = [
 export function Header() {
   const { user, isAdmin, signOut } = useAuth();
   const navigate = useNavigate();
+  const router = useRouter();
   const isAcademy = useIsAcademy();
   const nav = isAcademy ? academyNav : serviceNav;
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to={isAcademy ? "/academy" : "/"} className="flex items-center gap-2 group">
-          <span className="font-mono text-sm font-semibold tracking-tight">
-            Cybernetix<span className="text-terminal">_{isAcademy ? "Academy" : "Avenue"}</span>
-          </span>
-        </Link>
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => router.history.back()} aria-label="Go back">
+            <ArrowLeft className="h-4 w-4" />
+          </Button>
+          <Link to={isAcademy ? "/academy" : "/"} className="flex items-center gap-2 group">
+            <span className="font-mono text-sm font-semibold tracking-tight">
+              Cybernetix<span className="text-terminal">_{isAcademy ? "Academy" : "Avenue"}</span>
+            </span>
+          </Link>
+        </div>
         <nav className="hidden md:flex items-center gap-1">
           {nav.map((item) => (
             <Link
