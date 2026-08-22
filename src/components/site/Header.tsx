@@ -8,7 +8,6 @@ const serviceNav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
-  { to: "/academy", label: "Academy" },
   { to: "/clients", label: "Clients" },
   { to: "/partners", label: "Partners" },
   { to: "/gallery", label: "Gallery" },
