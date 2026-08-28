@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Clock, BookOpen, ChevronDown, ChevronUp, ListTree } from "lucide-react";
+import { Clock, BookOpen, ChevronDown, ChevronUp, ListTree, CheckCircle2 } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/courses")({
   head: () => ({
@@ -138,7 +142,7 @@ function CoursesPage() {
           <p className="font-mono text-xs text-terminal mb-3">$ ls -la /courses</p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">Courses</h1>
           <p className="mt-3 text-muted-foreground">
-            Battle-tested curriculum authored by working practitioners. Start free, upgrade as you grow.
+            Battle-tested curriculum authored by working practitioners. Every course is 100% free — just enroll and start learning.
           </p>
         </div>
 
@@ -169,12 +173,41 @@ function CoursesPage() {
 
 function CourseCard({ course: c }: { course: Course }) {
   const [open, setOpen] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const enroll = async () => {
+    if (!user) {
+      navigate({ to: "/auth" });
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.from("course_enrollments").upsert(
+      {
+        user_id: user.id,
+        course_title: c.title,
+        track: c.track,
+        level: c.level,
+        lessons: c.lessons,
+        hours: c.hours,
+      },
+      { onConflict: "user_id,course_title" },
+    );
+    setBusy(false);
+    if (error) {
+      toast.error("Enrollment failed", { description: error.message });
+      return;
+    }
+    setDialogOpen(true);
+  };
 
   return (
     <div className="group rounded-lg border border-border bg-card p-6 hover:border-primary/40 transition-colors">
       <div className="flex items-center justify-between mb-3">
         <Badge variant="outline" className="font-mono text-xs">{c.track}</Badge>
-        <TierBadge tier={c.tier} />
+        <Badge variant="outline" className="font-mono text-xs border-success/40 text-success">Free</Badge>
       </div>
       <h3 className="text-lg font-semibold leading-tight group-hover:text-terminal transition-colors">
         {c.title}
@@ -209,18 +242,38 @@ function CourseCard({ course: c }: { course: Course }) {
         </ol>
       )}
 
-      <Button variant="ghost" size="sm" asChild className="mt-4 w-full justify-start font-mono text-terminal hover:text-terminal hover:bg-primary/10">
-        <Link to="/pricing">./enroll →</Link>
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={enroll}
+        disabled={busy}
+        className="mt-4 w-full justify-start font-mono text-terminal hover:text-terminal hover:bg-primary/10"
+      >
+        {busy ? "./enrolling…" : "./enroll →"}
       </Button>
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <CheckCircle2 className="h-5 w-5 text-terminal" />
+              Thanks for your enrollment!
+            </DialogTitle>
+            <DialogDescription>
+              You are enrolled in <span className="text-foreground font-medium">{c.title}</span>. Go to your profile for
+              more instructions and to start the modules.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex gap-2 justify-end">
+            <Button variant="outline" onClick={() => setDialogOpen(false)} className="font-mono">
+              Keep browsing
+            </Button>
+            <Button asChild className="font-mono">
+              <Link to="/dashboard">Go to profile →</Link>
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
-}
-
-function TierBadge({ tier }: { tier: string }) {
-  const map: Record<string, string> = {
-    Free: "border-success/40 text-success",
-    Pro: "border-primary/40 text-terminal",
-    Elite: "border-warning/40 text-warning",
-  };
-  return <Badge variant="outline" className={`font-mono text-xs ${map[tier]}`}>{tier}</Badge>;
 }
