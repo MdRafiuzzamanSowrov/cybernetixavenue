@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Trophy, Flag, User as UserIcon, Shield } from "lucide-react";
+import { Trophy, Flag, User as UserIcon, Shield, GraduationCap } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -29,11 +29,22 @@ interface Submission {
   created_at: string;
 }
 
+interface Enrollment {
+  id: string;
+  course_title: string;
+  track: string | null;
+  level: string | null;
+  lessons: number | null;
+  hours: number | null;
+  created_at: string;
+}
+
 function Dashboard() {
   const { user, roles, isAdmin, loading, signOut } = useAuth();
   const navigate = useNavigate();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [subs, setSubs] = useState<Submission[]>([]);
+  const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
 
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth" });
@@ -55,6 +66,13 @@ function Dashboard() {
       .order("created_at", { ascending: false })
       .limit(20)
       .then(({ data }) => setSubs(data ?? []));
+
+    supabase
+      .from("course_enrollments")
+      .select("id, course_title, track, level, lessons, hours, created_at")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .then(({ data }) => setEnrollments(data ?? []));
   }, [user]);
 
   if (loading || !user) {
@@ -106,6 +124,38 @@ function Dashboard() {
           <Stat icon={<Flag />} label="Flags captured" value={correctCount.toString()} />
           <Stat icon={<UserIcon />} label="Submissions" value={subs.length.toString()} />
         </div>
+
+        <h2 className="text-xl font-bold mb-4">My courses</h2>
+        {enrollments.length === 0 ? (
+          <div className="rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground mb-10">
+            You are not enrolled in any course yet. Browse{" "}
+            <Link to="/courses" className="text-terminal hover:underline">courses</Link> — all of them are free.
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-10">
+            {enrollments.map((e) => (
+              <div key={e.id} className="rounded-lg border border-border bg-card p-5">
+                <div className="flex items-center justify-between mb-2">
+                  <Badge variant="outline" className="font-mono text-xs">{e.track ?? "Course"}</Badge>
+                  <Badge variant="outline" className="font-mono text-xs border-success/40 text-success">Enrolled</Badge>
+                </div>
+                <div className="font-semibold leading-tight flex items-start gap-2">
+                  <GraduationCap className="h-4 w-4 mt-0.5 text-terminal shrink-0" />
+                  {e.course_title}
+                </div>
+                <div className="mt-3 text-xs text-muted-foreground font-mono">
+                  {e.lessons ?? 0} lessons · {e.hours ?? 0}h · {e.level ?? "—"}
+                </div>
+                <p className="mt-3 text-xs text-muted-foreground">
+                  Instructions: work through the modules in order on the course page, then practise in the labs.
+                </p>
+                <Button variant="ghost" size="sm" asChild className="mt-3 w-full justify-start font-mono text-terminal hover:text-terminal hover:bg-primary/10">
+                  <Link to="/courses">./open course →</Link>
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
 
         <h2 className="text-xl font-bold mb-4">Recent submissions</h2>
         {subs.length === 0 ? (

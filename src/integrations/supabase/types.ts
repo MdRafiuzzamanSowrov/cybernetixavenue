@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      course_enrollments: {
+        Row: {
+          course_title: string
+          created_at: string
+          hours: number | null
+          id: string
+          lessons: number | null
+          level: string | null
+          track: string | null
+          user_id: string
+        }
+        Insert: {
+          course_title: string
+          created_at?: string
+          hours?: number | null
+          id?: string
+          lessons?: number | null
+          level?: string | null
+          track?: string | null
+          user_id: string
+        }
+        Update: {
+          course_title?: string
+          created_at?: string
+          hours?: number | null
+          id?: string
+          lessons?: number | null
+          level?: string | null
+          track?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       ctf_challenges: {
         Row: {
           category: string
