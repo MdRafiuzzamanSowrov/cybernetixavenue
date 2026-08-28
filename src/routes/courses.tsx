@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Clock, BookOpen } from "lucide-react";
+import { Clock, BookOpen, ChevronDown, ChevronUp, ListTree } from "lucide-react";
 
 export const Route = createFileRoute("/courses")({
   head: () => ({
@@ -18,16 +19,116 @@ export const Route = createFileRoute("/courses")({
 
 const tracks = ["All", "Web", "Network", "Crypto", "Forensics", "Red Team", "Blue Team", "Bug Bounty"];
 
-const courses = [
-  { title: "Web Application Security 101", track: "Web", level: "Beginner", lessons: 24, hours: 8, tier: "Free" },
-  { title: "OWASP Top 10 — Hands On", track: "Web", level: "Intermediate", lessons: 18, hours: 12, tier: "Pro" },
-  { title: "Network Pivoting & Lateral Movement", track: "Red Team", level: "Advanced", lessons: 22, hours: 15, tier: "Elite" },
-  { title: "Modern Cryptography Attacks", track: "Crypto", level: "Intermediate", lessons: 20, hours: 14, tier: "Pro" },
-  { title: "Memory Forensics with Volatility", track: "Forensics", level: "Intermediate", lessons: 16, hours: 10, tier: "Pro" },
-  { title: "SOC Analyst Fundamentals", track: "Blue Team", level: "Beginner", lessons: 28, hours: 18, tier: "Free" },
-  { title: "Active Directory Attacks", track: "Red Team", level: "Advanced", lessons: 26, hours: 20, tier: "Elite" },
-  { title: "Bug Bounty: Recon to Report", track: "Bug Bounty", level: "Intermediate", lessons: 30, hours: 16, tier: "Pro" },
-  { title: "Cloud Security on AWS", track: "Network", level: "Intermediate", lessons: 22, hours: 13, tier: "Pro" },
+interface Course {
+  title: string;
+  track: string;
+  level: string;
+  lessons: number;
+  hours: number;
+  tier: string;
+  modules: string[];
+}
+
+const courses: Course[] = [
+  {
+    title: "Web Application Security 101", track: "Web", level: "Beginner", lessons: 24, hours: 8, tier: "Free",
+    modules: [
+      "HTTP Fundamentals & Request Lifecycle",
+      "OWASP Top 10 Overview",
+      "SQL Injection Basics",
+      "Cross-Site Scripting (XSS)",
+      "Authentication & Session Flaws",
+      "Capstone: Hacking Your First Lab App",
+    ],
+  },
+  {
+    title: "OWASP Top 10 — Hands On", track: "Web", level: "Intermediate", lessons: 18, hours: 12, tier: "Pro",
+    modules: [
+      "Broken Access Control Deep Dive",
+      "Cryptographic Failures",
+      "Injection Attacks at Scale",
+      "Insecure Design Patterns",
+      "SSRF & Server-Side Attacks",
+      "Final Assessment: Full App Pentest",
+    ],
+  },
+  {
+    title: "Network Pivoting & Lateral Movement", track: "Red Team", level: "Advanced", lessons: 22, hours: 15, tier: "Elite",
+    modules: [
+      "Tunneling with Chisel & Ligolo",
+      "SOCKS Proxies & Port Forwarding",
+      "BloodHound Path Analysis",
+      "Kerberoasting & AS-REP Roasting",
+      "Pass-the-Hash / Pass-the-Ticket",
+      "Multi-Hop Enterprise Simulation",
+    ],
+  },
+  {
+    title: "Modern Cryptography Attacks", track: "Crypto", level: "Intermediate", lessons: 20, hours: 14, tier: "Pro",
+    modules: [
+      "Block Cipher Modes & Padding Oracles",
+      "RSA Implementation Flaws",
+      "Hash Length Extension Attacks",
+      "ECC & Curve Misuse",
+      "Breaking Real-World TLS Configs",
+      "CTF Crypto Masterclass",
+    ],
+  },
+  {
+    title: "Memory Forensics with Volatility", track: "Forensics", level: "Intermediate", lessons: 16, hours: 10, tier: "Pro",
+    modules: [
+      "Memory Acquisition & Imaging",
+      "Volatility 3 Plugin Mastery",
+      "Process & Network Artifact Analysis",
+      "Malware Detection in Memory",
+      "Registry & Credential Extraction",
+      "Incident Case Study: Full Investigation",
+    ],
+  },
+  {
+    title: "SOC Analyst Fundamentals", track: "Blue Team", level: "Beginner", lessons: 28, hours: 18, tier: "Free",
+    modules: [
+      "SOC Roles & the Incident Lifecycle",
+      "SIEM Fundamentals (Splunk/ELK)",
+      "Log Analysis & Detection Rules",
+      "Phishing Triage & Email Analysis",
+      "Network Traffic Analysis with Wireshark",
+      "Capstone: Investigate a Live Alert Queue",
+    ],
+  },
+  {
+    title: "Active Directory Attacks", track: "Red Team", level: "Advanced", lessons: 26, hours: 20, tier: "Elite",
+    modules: [
+      "AD Architecture & Attack Surface",
+      "Initial Foothold & Enumeration",
+      "Privilege Escalation Paths",
+      "Delegation & Trust Abuse",
+      "Persistence & Domain Dominance",
+      "Full AD Range: Assume Breach",
+    ],
+  },
+  {
+    title: "Bug Bounty: Recon to Report", track: "Bug Bounty", level: "Intermediate", lessons: 30, hours: 16, tier: "Pro",
+    modules: [
+      "Asset Discovery & Subdomain Enumeration",
+      "Content Discovery & Fuzzing",
+      "High-Value Vulnerability Classes",
+      "Automation & Custom Tooling",
+      "Writing Reports That Pay",
+      "Live Program Walkthroughs",
+    ],
+  },
+  {
+    title: "Cloud Security on AWS", track: "Network", level: "Intermediate", lessons: 22, hours: 13, tier: "Pro",
+    modules: [
+      "IAM Deep Dive & Misconfigurations",
+      "S3 & Storage Exposure",
+      "EC2, Lambda & Metadata Attacks",
+      "CloudTrail Logging & Detection",
+      "Privilege Escalation in AWS",
+      "Capstone: Attack & Defend a Cloud Lab",
+    ],
+  },
 ];
 
 function CoursesPage() {
@@ -59,27 +160,60 @@ function CoursesPage() {
 
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {courses.map((c) => (
-            <div key={c.title} className="group rounded-lg border border-border bg-card p-6 hover:border-primary/40 transition-colors">
-              <div className="flex items-center justify-between mb-3">
-                <Badge variant="outline" className="font-mono text-xs">{c.track}</Badge>
-                <TierBadge tier={c.tier} />
-              </div>
-              <h3 className="text-lg font-semibold leading-tight group-hover:text-terminal transition-colors">
-                {c.title}
-              </h3>
-              <div className="mt-4 flex items-center gap-4 text-xs text-muted-foreground font-mono">
-                <span className="flex items-center gap-1.5"><BookOpen className="h-3.5 w-3.5" />{c.lessons} lessons</span>
-                <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{c.hours}h</span>
-                <span>{c.level}</span>
-              </div>
-              <Button variant="ghost" size="sm" asChild className="mt-4 w-full justify-start font-mono text-terminal hover:text-terminal hover:bg-primary/10">
-                <Link to="/pricing">./enroll →</Link>
-              </Button>
-            </div>
+            <CourseCard key={c.title} course={c} />
           ))}
         </div>
       </section>
     </SiteLayout>
+  );
+}
+
+function CourseCard({ course: c }: { course: Course }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="group rounded-lg border border-border bg-card p-6 hover:border-primary/40 transition-colors">
+      <div className="flex items-center justify-between mb-3">
+        <Badge variant="outline" className="font-mono text-xs">{c.track}</Badge>
+        <TierBadge tier={c.tier} />
+      </div>
+      <h3 className="text-lg font-semibold leading-tight group-hover:text-terminal transition-colors">
+        {c.title}
+      </h3>
+      <div className="mt-4 flex items-center gap-4 text-xs text-muted-foreground font-mono">
+        <span className="flex items-center gap-1.5"><BookOpen className="h-3.5 w-3.5" />{c.lessons} lessons</span>
+        <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{c.hours}h</span>
+        <span>{c.level}</span>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="mt-4 flex w-full items-center justify-between rounded-md border border-border bg-muted/30 px-3 py-2 text-xs font-mono text-muted-foreground hover:text-foreground hover:border-primary/30 transition-colors"
+        aria-expanded={open}
+      >
+        <span className="flex items-center gap-1.5">
+          <ListTree className="h-3.5 w-3.5" />
+          {c.modules.length} modules
+        </span>
+        {open ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+      </button>
+
+      {open && (
+        <ol className="mt-2 space-y-1.5 rounded-md border border-border bg-muted/20 p-3">
+          {c.modules.map((m, i) => (
+            <li key={m} className="flex items-start gap-2 text-xs text-muted-foreground">
+              <span className="font-mono text-terminal shrink-0">{String(i + 1).padStart(2, "0")}.</span>
+              <span>{m}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      <Button variant="ghost" size="sm" asChild className="mt-4 w-full justify-start font-mono text-terminal hover:text-terminal hover:bg-primary/10">
+        <Link to="/pricing">./enroll →</Link>
+      </Button>
+    </div>
   );
 }
 
