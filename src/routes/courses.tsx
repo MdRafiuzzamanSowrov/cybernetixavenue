@@ -25,13 +25,12 @@ interface Course {
   level: string;
   lessons: number;
   hours: number;
-  tier: string;
   modules: string[];
 }
 
 const courses: Course[] = [
   {
-    title: "Web Application Security 101", track: "Web", level: "Beginner", lessons: 24, hours: 8, tier: "Free",
+    title: "Web Application Security 101", track: "Web", level: "Beginner", lessons: 24, hours: 8,
     modules: [
       "HTTP Fundamentals & Request Lifecycle",
       "OWASP Top 10 Overview",
@@ -42,7 +41,7 @@ const courses: Course[] = [
     ],
   },
   {
-    title: "OWASP Top 10 — Hands On", track: "Web", level: "Intermediate", lessons: 18, hours: 12, tier: "Pro",
+    title: "OWASP Top 10 — Hands On", track: "Web", level: "Intermediate", lessons: 18, hours: 12,
     modules: [
       "Broken Access Control Deep Dive",
       "Cryptographic Failures",
@@ -53,7 +52,7 @@ const courses: Course[] = [
     ],
   },
   {
-    title: "Network Pivoting & Lateral Movement", track: "Red Team", level: "Advanced", lessons: 22, hours: 15, tier: "Elite",
+    title: "Network Pivoting & Lateral Movement", track: "Red Team", level: "Advanced", lessons: 22, hours: 15,
     modules: [
       "Tunneling with Chisel & Ligolo",
       "SOCKS Proxies & Port Forwarding",
@@ -64,7 +63,7 @@ const courses: Course[] = [
     ],
   },
   {
-    title: "Modern Cryptography Attacks", track: "Crypto", level: "Intermediate", lessons: 20, hours: 14, tier: "Pro",
+    title: "Modern Cryptography Attacks", track: "Crypto", level: "Intermediate", lessons: 20, hours: 14,
     modules: [
       "Block Cipher Modes & Padding Oracles",
       "RSA Implementation Flaws",
@@ -75,7 +74,7 @@ const courses: Course[] = [
     ],
   },
   {
-    title: "Memory Forensics with Volatility", track: "Forensics", level: "Intermediate", lessons: 16, hours: 10, tier: "Pro",
+    title: "Memory Forensics with Volatility", track: "Forensics", level: "Intermediate", lessons: 16, hours: 10,
     modules: [
       "Memory Acquisition & Imaging",
       "Volatility 3 Plugin Mastery",
@@ -86,7 +85,7 @@ const courses: Course[] = [
     ],
   },
   {
-    title: "SOC Analyst Fundamentals", track: "Blue Team", level: "Beginner", lessons: 28, hours: 18, tier: "Free",
+    title: "SOC Analyst Fundamentals", track: "Blue Team", level: "Beginner", lessons: 28, hours: 18,
     modules: [
       "SOC Roles & the Incident Lifecycle",
       "SIEM Fundamentals (Splunk/ELK)",
@@ -97,7 +96,7 @@ const courses: Course[] = [
     ],
   },
   {
-    title: "Active Directory Attacks", track: "Red Team", level: "Advanced", lessons: 26, hours: 20, tier: "Elite",
+    title: "Active Directory Attacks", track: "Red Team", level: "Advanced", lessons: 26, hours: 20,
     modules: [
       "AD Architecture & Attack Surface",
       "Initial Foothold & Enumeration",
@@ -108,7 +107,7 @@ const courses: Course[] = [
     ],
   },
   {
-    title: "Bug Bounty: Recon to Report", track: "Bug Bounty", level: "Intermediate", lessons: 30, hours: 16, tier: "Pro",
+    title: "Bug Bounty: Recon to Report", track: "Bug Bounty", level: "Intermediate", lessons: 30, hours: 16,
     modules: [
       "Asset Discovery & Subdomain Enumeration",
       "Content Discovery & Fuzzing",
@@ -119,7 +118,7 @@ const courses: Course[] = [
     ],
   },
   {
-    title: "Cloud Security on AWS", track: "Network", level: "Intermediate", lessons: 22, hours: 13, tier: "Pro",
+    title: "Cloud Security on AWS", track: "Network", level: "Intermediate", lessons: 22, hours: 13,
     modules: [
       "IAM Deep Dive & Misconfigurations",
       "S3 & Storage Exposure",
