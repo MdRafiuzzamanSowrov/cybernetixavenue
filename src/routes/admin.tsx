@@ -412,15 +412,24 @@ function AdminPage() {
   );
 }
 
-function ChallengeForm({ onCreated }: { onCreated: () => void }) {
+function ChallengeForm({
+  editing,
+  onDone,
+  onCancel,
+}: {
+  editing: ChallengeRow | null;
+  onDone: () => void;
+  onCancel: () => void;
+}) {
   const { user } = useAuth();
-  const [title, setTitle] = useState("");
-  const [slug, setSlug] = useState("");
-  const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("web");
-  const [difficulty, setDifficulty] = useState("easy");
-  const [points, setPoints] = useState(100);
-  const [flag, setFlag] = useState("");
+  const [title, setTitle] = useState(editing?.title ?? "");
+  const [slug, setSlug] = useState(editing?.slug ?? "");
+  const [description, setDescription] = useState(editing?.description ?? "");
+  const [category, setCategory] = useState(editing?.category ?? "web");
+  const [difficulty, setDifficulty] = useState(editing?.difficulty ?? "easy");
+  const [points, setPoints] = useState(editing?.points ?? 100);
+  const [flag, setFlag] = useState(editing?.flag ?? "");
+  const [hint, setHint] = useState(editing?.hint ?? "");
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -433,7 +442,7 @@ function ChallengeForm({ onCreated }: { onCreated: () => void }) {
     }
     setBusy(true);
     try {
-      let file_url: string | null = null;
+      let file_url: string | null = editing?.file_url ?? null;
       if (file) {
         const path = `${slug}/${Date.now()}-${file.name}`;
         const { error: upErr } = await supabase.storage.from("ctf-files").upload(path, file);
@@ -441,20 +450,25 @@ function ChallengeForm({ onCreated }: { onCreated: () => void }) {
         const { data: pub } = supabase.storage.from("ctf-files").getPublicUrl(path);
         file_url = pub.publicUrl;
       }
-      const { error } = await supabase.from("ctf_challenges").insert({
-        title, slug, description, category, difficulty, points, flag, file_url,
-        created_by: user.id,
-      });
-      if (error) throw error;
-      toast.success("Challenge uploaded");
-      setTitle(""); setSlug(""); setDescription(""); setFlag(""); setFile(null); setPoints(100);
-      onCreated();
+      const payload = { title, slug, description, category, difficulty, points, flag, hint: hint || null, file_url };
+      if (editing) {
+        const { error } = await supabase.from("ctf_challenges").update(payload).eq("id", editing.id);
+        if (error) throw error;
+        toast.success("Challenge updated");
+      } else {
+        const { error } = await supabase.from("ctf_challenges").insert({ ...payload, created_by: user.id });
+        if (error) throw error;
+        toast.success("Challenge uploaded");
+        setTitle(""); setSlug(""); setDescription(""); setFlag(""); setHint(""); setFile(null); setPoints(100);
+      }
+      onDone();
     } catch (err: any) {
-      toast.error(err.message ?? "Failed to upload");
+      toast.error(err.message ?? "Failed to save");
     } finally {
       setBusy(false);
     }
   };
+
 
   return (
     <form onSubmit={submit} className="rounded-lg border border-border bg-card p-6 space-y-4">
