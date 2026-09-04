@@ -64,6 +64,10 @@ function AdminPage() {
   const [subs, setSubs] = useState<SubmissionRow[]>([]);
   const [challenges, setChallenges] = useState<ChallengeRow[]>([]);
   const [tab, setTab] = useState<"users" | "submissions" | "challenges">("users");
+  const [userQuery, setUserQuery] = useState("");
+  const [chalQuery, setChalQuery] = useState("");
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [editing, setEditing] = useState<ChallengeRow | null>(null);
 
   useEffect(() => {
     if (loading) return;
