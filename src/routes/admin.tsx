@@ -99,6 +99,23 @@ function AdminPage() {
   }, [isAdmin]);
 
   const rolesFor = (uid: string) => roles.filter((r) => r.user_id === uid).map((r) => r.role);
+  const subsFor = (uid: string) => subs.filter((s) => s.user_id === uid);
+  const pointsFor = (uid: string) =>
+    subsFor(uid).filter((s) => s.is_correct).reduce((sum, s) => sum + s.points_awarded, 0);
+  const filteredProfiles = profiles.filter((p) => {
+    const q = userQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (p.username ?? "").toLowerCase().includes(q) ||
+      (p.display_name ?? "").toLowerCase().includes(q) ||
+      p.user_id.toLowerCase().includes(q)
+    );
+  });
+  const filteredChallenges = challenges.filter((c) => {
+    const q = chalQuery.trim().toLowerCase();
+    if (!q) return true;
+    return c.title.toLowerCase().includes(q) || c.slug.toLowerCase().includes(q) || c.category.toLowerCase().includes(q);
+  });
 
   const toggleAdmin = async (uid: string) => {
     const has = rolesFor(uid).includes("admin");
