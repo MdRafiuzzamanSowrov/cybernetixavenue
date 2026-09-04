@@ -50,6 +50,7 @@ interface ChallengeRow {
   difficulty: string;
   points: number;
   flag: string;
+  hint: string | null;
   file_url: string | null;
   is_active: boolean;
   created_at: string;
@@ -63,6 +64,10 @@ function AdminPage() {
   const [subs, setSubs] = useState<SubmissionRow[]>([]);
   const [challenges, setChallenges] = useState<ChallengeRow[]>([]);
   const [tab, setTab] = useState<"users" | "submissions" | "challenges">("users");
+  const [userQuery, setUserQuery] = useState("");
+  const [chalQuery, setChalQuery] = useState("");
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [editing, setEditing] = useState<ChallengeRow | null>(null);
 
   useEffect(() => {
     if (loading) return;
@@ -80,7 +85,7 @@ function AdminPage() {
     const [{ data: p }, { data: r }, { data: s }, { data: c }] = await Promise.all([
       supabase.from("profiles").select("user_id, username, display_name, country, created_at").order("created_at", { ascending: false }),
       supabase.from("user_roles").select("user_id, role"),
-      supabase.from("flag_submissions").select("*").order("created_at", { ascending: false }).limit(100),
+      supabase.from("flag_submissions").select("*").order("created_at", { ascending: false }).limit(1000),
       supabase.from("ctf_challenges").select("*").order("created_at", { ascending: false }),
     ]);
     setProfiles(p ?? []);
@@ -94,6 +99,23 @@ function AdminPage() {
   }, [isAdmin]);
 
   const rolesFor = (uid: string) => roles.filter((r) => r.user_id === uid).map((r) => r.role);
+  const subsFor = (uid: string) => subs.filter((s) => s.user_id === uid);
+  const pointsFor = (uid: string) =>
+    subsFor(uid).filter((s) => s.is_correct).reduce((sum, s) => sum + s.points_awarded, 0);
+  const filteredProfiles = profiles.filter((p) => {
+    const q = userQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (p.username ?? "").toLowerCase().includes(q) ||
+      (p.display_name ?? "").toLowerCase().includes(q) ||
+      p.user_id.toLowerCase().includes(q)
+    );
+  });
+  const filteredChallenges = challenges.filter((c) => {
+    const q = chalQuery.trim().toLowerCase();
+    if (!q) return true;
+    return c.title.toLowerCase().includes(q) || c.slug.toLowerCase().includes(q) || c.category.toLowerCase().includes(q);
+  });
 
   const toggleAdmin = async (uid: string) => {
     const has = rolesFor(uid).includes("admin");
@@ -157,59 +179,129 @@ function AdminPage() {
         </div>
 
         {tab === "users" && (
-          <div className="rounded-lg border border-border bg-card overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/30 font-mono text-xs uppercase text-muted-foreground">
-                <tr>
-                  <th className="text-left p-3">User</th>
-                  <th className="text-left p-3">Country</th>
-                  <th className="text-left p-3">Roles</th>
-                  <th className="text-left p-3">Joined</th>
-                  <th className="text-right p-3">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {profiles.map((p) => {
-                  const ur = rolesFor(p.user_id);
-                  return (
-                    <tr key={p.user_id} className="hover:bg-muted/20">
-                      <td className="p-3">
-                        <div className="font-medium">{p.display_name || p.username || "—"}</div>
-                        <div className="text-xs text-muted-foreground font-mono">@{p.username ?? "?"}</div>
-                      </td>
-                      <td className="p-3 text-muted-foreground">{p.country || "—"}</td>
-                      <td className="p-3">
-                        <div className="flex gap-1 flex-wrap">
-                          {ur.map((r) => (
-                            <Badge
-                              key={r}
-                              variant="outline"
-                              className={`font-mono text-xs ${r === "admin" ? "border-warning/40 text-warning" : "border-primary/40 text-terminal"}`}
+          <div className="space-y-4">
+            <Input
+              value={userQuery}
+              onChange={(e) => setUserQuery(e.target.value)}
+              placeholder="Search users by name, handle or id…"
+              className="max-w-sm font-mono text-sm"
+            />
+            <div className="rounded-lg border border-border bg-card overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-muted/30 font-mono text-xs uppercase text-muted-foreground">
+                  <tr>
+                    <th className="text-left p-3">User</th>
+                    <th className="text-left p-3">Country</th>
+                    <th className="text-left p-3">Roles</th>
+                    <th className="text-left p-3">Solves</th>
+                    <th className="text-left p-3">Points</th>
+                    <th className="text-left p-3">Joined</th>
+                    <th className="text-right p-3">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {filteredProfiles.map((p) => {
+                    const ur = rolesFor(p.user_id);
+                    const mySubs = subsFor(p.user_id);
+                    const open = expanded === p.user_id;
+                    return (
+                      <>
+                        <tr key={p.user_id} className="hover:bg-muted/20">
+                          <td className="p-3">
+                            <div className="font-medium">{p.display_name || p.username || "—"}</div>
+                            <div className="text-xs text-muted-foreground font-mono">@{p.username ?? "?"}</div>
+                          </td>
+                          <td className="p-3 text-muted-foreground">{p.country || "—"}</td>
+                          <td className="p-3">
+                            <div className="flex gap-1 flex-wrap">
+                              {ur.map((r) => (
+                                <Badge
+                                  key={r}
+                                  variant="outline"
+                                  className={`font-mono text-xs ${r === "admin" ? "border-warning/40 text-warning" : "border-primary/40 text-terminal"}`}
+                                >
+                                  {r}
+                                </Badge>
+                              ))}
+                            </div>
+                          </td>
+                          <td className="p-3 font-mono text-xs">{mySubs.filter((s) => s.is_correct).length}/{mySubs.length}</td>
+                          <td className="p-3 font-mono text-xs text-terminal">{pointsFor(p.user_id)}</td>
+                          <td className="p-3 text-xs text-muted-foreground font-mono">
+                            {new Date(p.created_at).toLocaleDateString()}
+                          </td>
+                          <td className="p-3 text-right whitespace-nowrap">
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setExpanded(open ? null : p.user_id)}
+                              className="font-mono text-xs"
                             >
-                              {r}
-                            </Badge>
-                          ))}
-                        </div>
-                      </td>
-                      <td className="p-3 text-xs text-muted-foreground font-mono">
-                        {new Date(p.created_at).toLocaleDateString()}
-                      </td>
-                      <td className="p-3 text-right">
-                        <Button size="sm" variant="outline" onClick={() => toggleAdmin(p.user_id)} className="font-mono text-xs">
-                          {ur.includes("admin") ? "Revoke admin" : "Grant admin"}
-                        </Button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                              {open ? "hide" : "details"}
+                            </Button>
+                            <Button size="sm" variant="outline" onClick={() => toggleAdmin(p.user_id)} className="font-mono text-xs ml-2">
+                              {ur.includes("admin") ? "Revoke admin" : "Grant admin"}
+                            </Button>
+                          </td>
+                        </tr>
+                        {open && (
+                          <tr key={`${p.user_id}-details`} className="bg-muted/10">
+                            <td colSpan={7} className="p-4">
+                              <div className="grid gap-4 md:grid-cols-2">
+                                <div className="text-xs font-mono space-y-1">
+                                  <div><span className="text-muted-foreground">user id:</span> {p.user_id}</div>
+                                  <div><span className="text-muted-foreground">handle:</span> @{p.username ?? "?"}</div>
+                                  <div><span className="text-muted-foreground">name:</span> {p.display_name ?? "—"}</div>
+                                  <div><span className="text-muted-foreground">country:</span> {p.country ?? "—"}</div>
+                                  <div><span className="text-muted-foreground">joined:</span> {new Date(p.created_at).toLocaleString()}</div>
+                                </div>
+                                <div>
+                                  <div className="text-xs font-mono text-muted-foreground mb-2">recent submissions</div>
+                                  {mySubs.length === 0 ? (
+                                    <p className="text-xs text-muted-foreground">No submissions yet.</p>
+                                  ) : (
+                                    <ul className="space-y-1 max-h-48 overflow-y-auto">
+                                      {mySubs.slice(0, 25).map((s) => (
+                                        <li key={s.id} className="flex items-center justify-between text-xs font-mono">
+                                          <span>{s.lab_name}</span>
+                                          <span className={s.is_correct ? "text-terminal" : "text-destructive"}>
+                                            {s.is_correct ? `✓ +${s.points_awarded}` : "✗"}
+                                          </span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </>
+                    );
+                  })}
+                  {filteredProfiles.length === 0 && (
+                    <tr><td colSpan={7} className="p-8 text-center text-sm text-muted-foreground">No users match that search.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 
         {tab === "challenges" && (
           <div className="space-y-6">
-            <ChallengeForm onCreated={loadData} />
+            <ChallengeForm
+              key={editing?.id ?? "new"}
+              editing={editing}
+              onDone={() => { setEditing(null); loadData(); }}
+              onCancel={() => setEditing(null)}
+            />
+            <Input
+              value={chalQuery}
+              onChange={(e) => setChalQuery(e.target.value)}
+              placeholder="Search challenges by title, slug or category…"
+              className="max-w-sm font-mono text-sm"
+            />
             <div className="rounded-lg border border-border bg-card overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-muted/30 font-mono text-xs uppercase text-muted-foreground">
@@ -219,13 +311,14 @@ function AdminPage() {
                     <th className="text-left p-3">Difficulty</th>
                     <th className="text-left p-3">Points</th>
                     <th className="text-left p-3">Flag</th>
+                    <th className="text-left p-3">Hint</th>
                     <th className="text-left p-3">File</th>
                     <th className="text-left p-3">Status</th>
                     <th className="text-right p-3">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                  {challenges.map((c) => (
+                  {filteredChallenges.slice(0, 200).map((c) => (
                     <tr key={c.id} className="hover:bg-muted/20">
                       <td className="p-3">
                         <div className="font-medium">{c.title}</div>
@@ -235,6 +328,7 @@ function AdminPage() {
                       <td className="p-3 font-mono text-xs">{c.difficulty}</td>
                       <td className="p-3 font-mono text-xs text-terminal">{c.points}</td>
                       <td className="p-3 font-mono text-xs text-muted-foreground truncate max-w-[160px]">{c.flag}</td>
+                      <td className="p-3 text-xs text-muted-foreground truncate max-w-[160px]">{c.hint || "—"}</td>
                       <td className="p-3 text-xs">
                         {c.file_url ? (
                           <a href={c.file_url} target="_blank" rel="noreferrer" className="text-terminal underline font-mono">download</a>
@@ -250,21 +344,30 @@ function AdminPage() {
                           {c.is_active ? "active" : "hidden"}
                         </button>
                       </td>
-                      <td className="p-3 text-right">
-                        <Button size="sm" variant="outline" onClick={() => deleteChallenge(c.id)} className="font-mono text-xs">
+                      <td className="p-3 text-right whitespace-nowrap">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => { setEditing(c); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                          className="font-mono text-xs"
+                        >
+                          <Pencil className="h-3 w-3" />
+                        </Button>
+                        <Button size="sm" variant="outline" onClick={() => deleteChallenge(c.id)} className="font-mono text-xs ml-2">
                           <Trash2 className="h-3 w-3" />
                         </Button>
                       </td>
                     </tr>
                   ))}
-                  {challenges.length === 0 && (
-                    <tr><td colSpan={8} className="p-8 text-center text-sm text-muted-foreground">No challenges yet. Upload one above.</td></tr>
+                  {filteredChallenges.length === 0 && (
+                    <tr><td colSpan={9} className="p-8 text-center text-sm text-muted-foreground">No challenges found.</td></tr>
                   )}
                 </tbody>
               </table>
             </div>
           </div>
         )}
+
 
         {tab === "submissions" && (
           <div className="rounded-lg border border-border bg-card overflow-x-auto">
@@ -309,15 +412,24 @@ function AdminPage() {
   );
 }
 
-function ChallengeForm({ onCreated }: { onCreated: () => void }) {
+function ChallengeForm({
+  editing,
+  onDone,
+  onCancel,
+}: {
+  editing: ChallengeRow | null;
+  onDone: () => void;
+  onCancel: () => void;
+}) {
   const { user } = useAuth();
-  const [title, setTitle] = useState("");
-  const [slug, setSlug] = useState("");
-  const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("web");
-  const [difficulty, setDifficulty] = useState("easy");
-  const [points, setPoints] = useState(100);
-  const [flag, setFlag] = useState("");
+  const [title, setTitle] = useState(editing?.title ?? "");
+  const [slug, setSlug] = useState(editing?.slug ?? "");
+  const [description, setDescription] = useState(editing?.description ?? "");
+  const [category, setCategory] = useState(editing?.category ?? "web");
+  const [difficulty, setDifficulty] = useState(editing?.difficulty ?? "easy");
+  const [points, setPoints] = useState(editing?.points ?? 100);
+  const [flag, setFlag] = useState(editing?.flag ?? "");
+  const [hint, setHint] = useState(editing?.hint ?? "");
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -330,7 +442,7 @@ function ChallengeForm({ onCreated }: { onCreated: () => void }) {
     }
     setBusy(true);
     try {
-      let file_url: string | null = null;
+      let file_url: string | null = editing?.file_url ?? null;
       if (file) {
         const path = `${slug}/${Date.now()}-${file.name}`;
         const { error: upErr } = await supabase.storage.from("ctf-files").upload(path, file);
@@ -338,20 +450,25 @@ function ChallengeForm({ onCreated }: { onCreated: () => void }) {
         const { data: pub } = supabase.storage.from("ctf-files").getPublicUrl(path);
         file_url = pub.publicUrl;
       }
-      const { error } = await supabase.from("ctf_challenges").insert({
-        title, slug, description, category, difficulty, points, flag, file_url,
-        created_by: user.id,
-      });
-      if (error) throw error;
-      toast.success("Challenge uploaded");
-      setTitle(""); setSlug(""); setDescription(""); setFlag(""); setFile(null); setPoints(100);
-      onCreated();
+      const payload = { title, slug, description, category, difficulty, points, flag, hint: hint || null, file_url };
+      if (editing) {
+        const { error } = await supabase.from("ctf_challenges").update(payload).eq("id", editing.id);
+        if (error) throw error;
+        toast.success("Challenge updated");
+      } else {
+        const { error } = await supabase.from("ctf_challenges").insert({ ...payload, created_by: user.id });
+        if (error) throw error;
+        toast.success("Challenge uploaded");
+        setTitle(""); setSlug(""); setDescription(""); setFlag(""); setHint(""); setFile(null); setPoints(100);
+      }
+      onDone();
     } catch (err: any) {
-      toast.error(err.message ?? "Failed to upload");
+      toast.error(err.message ?? "Failed to save");
     } finally {
       setBusy(false);
     }
   };
+
 
   return (
     <form onSubmit={submit} className="rounded-lg border border-border bg-card p-6 space-y-4">
