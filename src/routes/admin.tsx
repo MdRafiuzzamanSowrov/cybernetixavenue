@@ -50,6 +50,7 @@ interface ChallengeRow {
   difficulty: string;
   points: number;
   flag: string;
+  hint: string | null;
   file_url: string | null;
   is_active: boolean;
   created_at: string;
