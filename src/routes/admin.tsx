@@ -85,7 +85,7 @@ function AdminPage() {
     const [{ data: p }, { data: r }, { data: s }, { data: c }] = await Promise.all([
       supabase.from("profiles").select("user_id, username, display_name, country, created_at").order("created_at", { ascending: false }),
       supabase.from("user_roles").select("user_id, role"),
-      supabase.from("flag_submissions").select("*").order("created_at", { ascending: false }).limit(100),
+      supabase.from("flag_submissions").select("*").order("created_at", { ascending: false }).limit(1000),
       supabase.from("ctf_challenges").select("*").order("created_at", { ascending: false }),
     ]);
     setProfiles(p ?? []);
