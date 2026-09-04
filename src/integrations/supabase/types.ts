@@ -56,6 +56,7 @@ export type Database = {
           difficulty: string
           file_url: string | null
           flag: string
+          hint: string | null
           id: string
           is_active: boolean
           points: number
@@ -71,6 +72,7 @@ export type Database = {
           difficulty?: string
           file_url?: string | null
           flag: string
+          hint?: string | null
           id?: string
           is_active?: boolean
           points?: number
@@ -86,6 +88,7 @@ export type Database = {
           difficulty?: string
           file_url?: string | null
           flag?: string
+          hint?: string | null
           id?: string
           is_active?: boolean
           points?: number
@@ -200,6 +203,7 @@ export type Database = {
           description: string | null
           difficulty: string | null
           file_url: string | null
+          hint: string | null
           id: string | null
           is_active: boolean | null
           points: number | null
@@ -213,6 +217,7 @@ export type Database = {
           description?: string | null
           difficulty?: string | null
           file_url?: string | null
+          hint?: string | null
           id?: string | null
           is_active?: boolean | null
           points?: number | null
@@ -226,6 +231,7 @@ export type Database = {
           description?: string | null
           difficulty?: string | null
           file_url?: string | null
+          hint?: string | null
           id?: string | null
           is_active?: boolean | null
           points?: number | null
