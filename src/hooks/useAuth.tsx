@@ -21,10 +21,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [loading, setLoading] = useState(true);
+  const [rolesLoading, setRolesLoading] = useState(false);
 
   const fetchRoles = async (uid: string) => {
+    setRolesLoading(true);
     const { data } = await supabase.from("user_roles").select("role").eq("user_id", uid);
     setRoles((data ?? []).map((r) => r.role as AppRole));
+    setRolesLoading(false);
   };
 
   useEffect(() => {
@@ -65,7 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         session,
         roles,
-        loading,
+        loading: loading || rolesLoading,
         isAdmin: roles.includes("admin"),
         signOut,
         refreshRoles,
