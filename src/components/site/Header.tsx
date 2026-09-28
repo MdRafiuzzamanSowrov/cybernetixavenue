@@ -88,9 +88,11 @@ export function Header() {
                   <Link to="/admin">Admin</Link>
                 </Button>
               )}
-              <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex">
-                <Link to="/dashboard">Dashboard</Link>
-              </Button>
+              {isAcademy && (
+                <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex">
+                  <Link to="/dashboard">Dashboard</Link>
+                </Button>
+              )}
               <Button
                 variant="outline"
                 size="sm"
