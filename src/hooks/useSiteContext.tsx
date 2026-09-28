@@ -8,6 +8,7 @@ const ACADEMY_PATHS = [
   "/instructors",
   "/verify",
   "/achievements",
+  "/dashboard",
 ];
 
 /**
