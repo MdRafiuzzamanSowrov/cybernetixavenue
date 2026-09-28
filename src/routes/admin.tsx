@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Shield, Users, Flag, Plus, Trash2, Upload, Trophy } from "lucide-react";
+import { Shield, Users, Flag, Plus, Trash2, Upload, Trophy, Pencil } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
