@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
+import { listLearnerEmails } from "@/lib/users.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Shield, Users, Flag, Plus, Trash2, Upload, Trophy, Pencil } from "lucide-react";
@@ -59,7 +61,9 @@ interface ChallengeRow {
 function AdminPage() {
   const { user, isAdmin, loading, refreshRoles } = useAuth();
   const navigate = useNavigate();
+  const loadEmails = useServerFn(listLearnerEmails);
   const [profiles, setProfiles] = useState<ProfileRow[]>([]);
+  const [emails, setEmails] = useState<Record<string, string>>({});
   const [roles, setRoles] = useState<RoleRow[]>([]);
   const [subs, setSubs] = useState<SubmissionRow[]>([]);
   const [challenges, setChallenges] = useState<ChallengeRow[]>([]);
@@ -92,6 +96,9 @@ function AdminPage() {
     setRoles((r ?? []) as RoleRow[]);
     setSubs((s ?? []) as SubmissionRow[]);
     setChallenges((c ?? []) as ChallengeRow[]);
+    loadEmails()
+      .then((rows) => setEmails(Object.fromEntries(rows.map((e) => [e.id, e.email ?? ""]))))
+      .catch(() => {});
   };
 
   useEffect(() => {
@@ -108,6 +115,7 @@ function AdminPage() {
     return (
       (p.username ?? "").toLowerCase().includes(q) ||
       (p.display_name ?? "").toLowerCase().includes(q) ||
+      (emails[p.user_id] ?? "").toLowerCase().includes(q) ||
       p.user_id.toLowerCase().includes(q)
     );
   });
@@ -210,6 +218,7 @@ function AdminPage() {
                           <td className="p-3">
                             <div className="font-medium">{p.display_name || p.username || "—"}</div>
                             <div className="text-xs text-muted-foreground font-mono">@{p.username ?? "?"}</div>
+                            <div className="text-xs text-muted-foreground">{emails[p.user_id] || "—"}</div>
                           </td>
                           <td className="p-3 text-muted-foreground">{p.country || "—"}</td>
                           <td className="p-3">
@@ -251,6 +260,7 @@ function AdminPage() {
                                 <div className="text-xs font-mono space-y-1">
                                   <div><span className="text-muted-foreground">user id:</span> {p.user_id}</div>
                                   <div><span className="text-muted-foreground">handle:</span> @{p.username ?? "?"}</div>
+                                  <div><span className="text-muted-foreground">email:</span> {emails[p.user_id] || "—"}</div>
                                   <div><span className="text-muted-foreground">name:</span> {p.display_name ?? "—"}</div>
                                   <div><span className="text-muted-foreground">country:</span> {p.country ?? "—"}</div>
                                   <div><span className="text-muted-foreground">joined:</span> {new Date(p.created_at).toLocaleString()}</div>
