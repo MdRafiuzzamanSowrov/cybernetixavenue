@@ -149,7 +149,7 @@ function LabsPage() {
             placeholder="Search challenges…"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            className="max-w-xs"
+            className="w-full sm:max-w-xs"
           />
           <div className="flex flex-wrap gap-2">
             {categories.map((c) => (
@@ -180,7 +180,7 @@ function LabsPage() {
               return (
                 <div
                   key={c.id}
-                  className={`rounded-lg border p-5 transition-colors flex flex-col ${
+                  className={`min-w-0 rounded-lg border p-4 sm:p-5 transition-colors flex flex-col ${
                     isSolved ? "border-success/50 bg-success/5" : "border-border bg-card hover:border-primary/40"
                   }`}
                 >
@@ -190,14 +190,14 @@ function LabsPage() {
                     ) : (
                       <Flag className="h-4 w-4 text-terminal shrink-0 mt-1" />
                     )}
-                    <h3 className="font-semibold leading-snug">{c.title}</h3>
+                    <h3 className="min-w-0 break-words [overflow-wrap:anywhere] font-semibold leading-snug">{c.title}</h3>
                   </div>
                   <div className="flex flex-wrap gap-2 mb-3">
                     <Badge variant="outline" className="font-mono text-[10px] uppercase">{c.category}</Badge>
                     <Badge variant="outline" className={`font-mono text-[10px] uppercase ${diffColor[c.difficulty] ?? ""}`}>{c.difficulty}</Badge>
                     <Badge variant="outline" className="font-mono text-[10px] text-terminal">{c.points} pts</Badge>
                   </div>
-                  <p className="text-sm text-muted-foreground flex-1">{c.description}</p>
+                  <p className="flex-1 break-words [overflow-wrap:anywhere] text-sm text-muted-foreground">{c.description}</p>
                   {c.file_url && (
                     <a
                       href={c.file_url}
@@ -214,20 +214,20 @@ function LabsPage() {
                       e.preventDefault();
                       submitFlag(c);
                     }}
-                    className="mt-4 flex gap-2"
+                    className="mt-4 flex flex-col gap-2 sm:flex-row"
                   >
                     <Input
                       placeholder={isSolved ? "Solved ✓" : "flag{...}"}
                       value={flagInputs[c.id] ?? ""}
                       onChange={(e) => setFlagInputs((f) => ({ ...f, [c.id]: e.target.value }))}
                       disabled={isSolved || submitting[c.id]}
-                      className="font-mono text-xs h-9"
+                      className="h-10 min-w-0 flex-1 font-mono text-base sm:h-9 sm:text-xs"
                     />
                     <Button
                       type="submit"
                       size="sm"
                       disabled={isSolved || submitting[c.id]}
-                      className="shrink-0"
+                      className="w-full shrink-0 sm:w-auto"
                     >
                       {submitting[c.id] ? <Loader2 className="h-3 w-3 animate-spin" /> : "Submit"}
                     </Button>

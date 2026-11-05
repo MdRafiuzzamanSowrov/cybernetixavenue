@@ -110,12 +110,12 @@ function LeaderboardPage() {
           </p>
         </div>
 
-        <div className="mt-10 rounded-lg border border-border bg-card overflow-hidden">
-          <div className="grid grid-cols-12 gap-4 px-6 py-3 bg-muted/30 text-xs font-mono uppercase tracking-wider text-muted-foreground">
-            <div className="col-span-1">Rank</div>
-            <div className="col-span-6">Player</div>
-            <div className="col-span-2 text-right">Solves</div>
-            <div className="col-span-3 text-right">Points</div>
+        <div className="mt-10 overflow-hidden rounded-lg border border-border bg-card">
+          <div className="grid grid-cols-12 gap-2 px-3 py-3 bg-muted/30 text-[10px] font-mono uppercase text-muted-foreground sm:gap-4 sm:px-6 sm:text-xs">
+            <div className="col-span-2 sm:col-span-1">Rank</div>
+            <div className="col-span-4 sm:col-span-6">Player</div>
+            <div className="col-span-2 text-right sm:col-span-2">Solves</div>
+            <div className="col-span-4 text-right sm:col-span-3">Points</div>
           </div>
 
           {rows === null && (
@@ -139,11 +139,11 @@ function LeaderboardPage() {
             return (
               <div
                 key={r.user_id}
-                className="grid grid-cols-12 gap-4 px-6 py-4 border-t border-border/60 hover:bg-muted/20 transition-colors items-center"
+                className="grid grid-cols-12 items-center gap-2 border-t border-border/60 px-3 py-4 transition-colors hover:bg-muted/20 sm:gap-4 sm:px-6"
               >
-                <div className="col-span-1 flex items-center">{rankIcon(i)}</div>
-                <div className="col-span-6 flex items-center gap-3 min-w-0">
-                  <Avatar className="h-9 w-9">
+                <div className="col-span-2 flex items-center sm:col-span-1">{rankIcon(i)}</div>
+                <div className="col-span-4 flex min-w-0 items-center gap-2 sm:col-span-6 sm:gap-3">
+                  <Avatar className="h-8 w-8 shrink-0 sm:h-9 sm:w-9">
                     {r.avatar_url && <AvatarImage src={r.avatar_url} alt={name} />}
                     <AvatarFallback className="text-xs font-mono">{initials}</AvatarFallback>
                   </Avatar>
@@ -154,11 +154,11 @@ function LeaderboardPage() {
                     )}
                   </div>
                 </div>
-                <div className="col-span-2 text-right font-mono text-sm text-muted-foreground">
+                <div className="col-span-2 text-right font-mono text-sm text-muted-foreground sm:col-span-2">
                   {r.solves}
                 </div>
-                <div className="col-span-3 text-right">
-                  <Badge variant="outline" className="font-mono text-terminal border-terminal/40">
+                <div className="col-span-4 text-right sm:col-span-3">
+                  <Badge variant="outline" className="max-w-full whitespace-normal break-words font-mono text-[10px] text-terminal border-terminal/40 sm:text-xs">
                     {r.points.toLocaleString()} pts
                   </Badge>
                 </div>
