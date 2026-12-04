@@ -8,6 +8,8 @@ export const Route = createFileRoute("/achievements")({
       { name: "description", content: "Badges, milestones and CTF accolades earned across the academy." },
       { property: "og:title", content: "Achievements — Cybernetix Academy" },
       { property: "og:description", content: "Badges, milestones and CTF accolades earned across the academy." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

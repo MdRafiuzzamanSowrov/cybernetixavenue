@@ -15,6 +15,8 @@ export const Route = createFileRoute("/tools")({
       { name: "description", content: "Curated arsenal of offensive and defensive cybersecurity tools — recon, exploitation, forensics, and more." },
       { property: "og:title", content: "Security Tools Arsenal — Cybernetix_Avenue" },
       { property: "og:description", content: "Hand-picked tools for every stage of the kill chain, with usage guides and lab integrations." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ToolsPage,

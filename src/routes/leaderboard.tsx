@@ -21,6 +21,8 @@ export const Route = createFileRoute("/leaderboard")({
         property: "og:description",
         content: "Global ranking of CTF players by points and solves.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: LeaderboardPage,

@@ -16,6 +16,8 @@ export const Route = createFileRoute("/labs")({
       { name: "description", content: "Hundreds of hands-on capture-the-flag challenges across web, pwn, crypto, forensics, stego and reverse engineering." },
       { property: "og:title", content: "CTF Labs — Cybernetix_Avenue" },
       { property: "og:description", content: "Real CTF challenges sourced from competitions worldwide. Download, solve, submit." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: LabsPage,

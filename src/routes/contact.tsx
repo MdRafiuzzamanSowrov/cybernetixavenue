@@ -15,6 +15,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Book a free consultation with the Cybernetix_Avenue team." },
       { property: "og:title", content: "Contact — Cybernetix_Avenue" },
       { property: "og:description", content: "Book a free consultation with the Cybernetix_Avenue team." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ContactPage,

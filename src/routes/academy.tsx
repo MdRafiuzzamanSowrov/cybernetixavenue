@@ -11,6 +11,8 @@ export const Route = createFileRoute("/academy")({
       { name: "description", content: "Courses, CTF labs, leaderboards and certifications for the next generation of cybersecurity practitioners." },
       { property: "og:title", content: "Cybernetix Academy" },
       { property: "og:description", content: "Hands-on cybersecurity learning, CTF challenges, leaderboards and verifiable achievements." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AcademyHome,

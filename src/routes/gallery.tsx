@@ -8,6 +8,8 @@ export const Route = createFileRoute("/gallery")({
       { name: "description", content: "Photos from events, training sessions and the Cybernetix team." },
       { property: "og:title", content: "Gallery — Cybernetix_Avenue" },
       { property: "og:description", content: "Photos from events, training sessions and the Cybernetix team." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

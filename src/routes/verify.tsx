@@ -13,6 +13,8 @@ export const Route = createFileRoute("/verify")({
       { name: "description", content: "Verify the authenticity of a Cybernetix Academy certificate or credential." },
       { property: "og:title", content: "Verify Credential — Cybernetix Academy" },
       { property: "og:description", content: "Look up and verify any credential issued by Cybernetix Academy." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: VerifyPage,

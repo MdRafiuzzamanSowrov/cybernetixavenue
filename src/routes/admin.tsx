@@ -15,7 +15,14 @@ import { Shield, Users, Flag, Plus, Trash2, Upload, Trophy, Pencil } from "lucid
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
-    meta: [{ title: "Admin Console — Cybernetix Avenue" }],
+    meta: [
+      { title: "Admin Console — Cybernetix Avenue" },
+      { name: "description", content: "Manage learners, CTF challenges and flag submissions in the Cybernetix Avenue admin console." },
+      { property: "og:title", content: "Admin Console — Cybernetix Avenue" },
+      { property: "og:description", content: "Administration tools for Cybernetix Avenue learners, challenges and submissions." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
   }),
   component: AdminPage,
 });

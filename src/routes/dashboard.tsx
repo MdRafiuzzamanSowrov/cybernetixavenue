@@ -9,7 +9,14 @@ import { Trophy, Flag, User as UserIcon, Shield, GraduationCap } from "lucide-re
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
-    meta: [{ title: "Dashboard — Cybernetix_Avenue" }],
+    meta: [
+      { title: "Learner Dashboard — Cybernetix Academy" },
+      { name: "description", content: "Track your Cybernetix Academy course enrollments, CTF solves and learning progress." },
+      { property: "og:title", content: "Learner Dashboard — Cybernetix Academy" },
+      { property: "og:description", content: "Your courses, challenge progress and points in Cybernetix Academy." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
   }),
   component: Dashboard,
 });

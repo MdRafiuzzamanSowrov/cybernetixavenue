@@ -14,6 +14,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Elite offensive and defensive security services: VAPT, web app pentesting, cloud audits, code review, SOC, and incident response." },
       { property: "og:title", content: "Cybernetix_Avenue — Enterprise Cybersecurity Services" },
       { property: "og:description", content: "Elite offensive and defensive security services for modern enterprises." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: HomePage,

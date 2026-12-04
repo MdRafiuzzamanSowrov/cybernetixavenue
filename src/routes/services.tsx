@@ -10,6 +10,8 @@ export const Route = createFileRoute("/services")({
       { name: "description", content: "VAPT, web pentesting, cloud security audits, and security consulting from elite practitioners." },
       { property: "og:title", content: "Security Services — Cybernetix_Avenue" },
       { property: "og:description", content: "On-demand offensive security services backed by vetted professionals." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ServicesPage,

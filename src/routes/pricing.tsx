@@ -10,6 +10,8 @@ export const Route = createFileRoute("/pricing")({
       { name: "description", content: "Free, Pro, and Elite plans. Subscribe monthly. Cancel anytime." },
       { property: "og:title", content: "Pricing — Cybernetix_Avenue" },
       { property: "og:description", content: "Three plans, one mission: make you better at security." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: PricingPage,

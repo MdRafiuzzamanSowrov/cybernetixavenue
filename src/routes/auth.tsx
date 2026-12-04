@@ -16,6 +16,10 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { title: "Sign in — Cybernetix_Avenue" },
       { name: "description", content: "Sign in or create your Cybernetix_Avenue account." },
+      { property: "og:title", content: "Sign in — Cybernetix_Avenue" },
+      { property: "og:description", content: "Sign in or create an account to learn, practice and compete with Cybernetix_Avenue." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,

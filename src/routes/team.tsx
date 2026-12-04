@@ -12,6 +12,8 @@ export const Route = createFileRoute("/team")({
       { name: "description", content: "Meet the Cybernetix Avenue team — the researchers, engineers, instructors, and operators building our courses, labs, and tooling." },
       { property: "og:title", content: "Team — Cybernetix Avenue" },
       { property: "og:description", content: "Meet the team building Cybernetix Avenue." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: TeamPage,

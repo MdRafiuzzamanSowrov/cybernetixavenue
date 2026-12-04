@@ -9,6 +9,8 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "We're building the unified home for offensive and defensive security — learning, practice, and paid work in one platform." },
       { property: "og:title", content: "About Cybernetix_Avenue" },
       { property: "og:description", content: "One platform for hackers, defenders, instructors, and the companies that hire them." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AboutPage,

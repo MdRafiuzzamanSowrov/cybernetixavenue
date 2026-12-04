@@ -1,6 +1,15 @@
 import { Link } from "@tanstack/react-router";
+import { useIsAcademy } from "@/hooks/useSiteContext";
 
 export function Footer() {
+  const isAcademy = useIsAcademy();
+  const companyLinks = [
+    { to: "/about", label: "About" },
+    { to: "/team", label: "Team" },
+    { to: "/partners", label: "Partners" },
+    ...(!isAcademy ? [{ to: "/contact", label: "Contact" }] : []),
+  ];
+
   return (
     <footer className="border-t border-border/60 mt-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid gap-8 md:grid-cols-4">
@@ -24,12 +33,7 @@ export function Footer() {
           { to: "/services", label: "Consulting" },
           { to: "/clients", label: "Clients" },
         ]} />
-        <FooterCol title="Company" links={[
-          { to: "/about", label: "About" },
-          { to: "/team", label: "Team" },
-          { to: "/partners", label: "Partners" },
-          { to: "/contact", label: "Contact" },
-        ]} />
+        <FooterCol title="Company" links={companyLinks} />
       </div>
       <div className="border-t border-border/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground font-mono">
