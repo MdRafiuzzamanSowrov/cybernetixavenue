@@ -21,6 +21,7 @@ const academyNav = [
   { to: "/instructors", label: "Instructors" },
   { to: "/labs", label: "Labs" },
   { to: "/leaderboard", label: "Leaderboard" },
+  { to: "/verify", label: "Verify" },
 ] as const;
 
 export function Header() {

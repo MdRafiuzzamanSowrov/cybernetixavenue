@@ -11,7 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { listLearnerEmails } from "@/lib/users.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Shield, Users, Flag, Plus, Trash2, Upload, Trophy, Pencil } from "lucide-react";
+import { Shield, Users, Flag, Plus, Trash2, Upload, Trophy, Pencil, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -171,26 +171,49 @@ function AdminPage() {
 
   return (
     <SiteLayout>
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="mb-8">
-          <p className="font-mono text-xs text-terminal mb-2">$ sudo ./admin --console</p>
-          <h1 className="text-3xl font-bold flex items-center gap-3">
-            <Shield className="h-7 w-7 text-warning" /> Admin Console
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <div className="mb-7">
+          <p className="mb-2 font-mono text-xs text-terminal">$ sudo ./admin --console</p>
+          <h1 className="flex items-center gap-3 text-3xl font-bold sm:text-4xl">
+            <Shield className="h-7 w-7 text-terminal" /> Admin panel
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">Full visibility across users, roles, challenges, and flag submissions.</p>
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+            Manage learner accounts, CTF challenges, and flag submissions.
+          </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-4 mb-8">
-          <Stat icon={<Users />} label="Registered users" value={profiles.length.toString()} />
-          <Stat icon={<Shield />} label="Admins" value={roles.filter((r) => r.role === "admin").length.toString()} />
-          <Stat icon={<Trophy />} label="Challenges" value={challenges.length.toString()} />
-          <Stat icon={<Flag />} label="Flag submissions" value={subs.length.toString()} />
+        <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <Stat label="Users" value={profiles.length.toString()} />
+          <Stat label="Admins" value={roles.filter((r) => r.role === "admin").length.toString()} />
+          <Stat label="Challenges" value={challenges.length.toString()} />
+          <Stat label="Submissions" value={subs.length.toString()} />
         </div>
 
-        <div className="flex gap-2 mb-4 border-b border-border overflow-x-auto">
-          <TabBtn active={tab === "users"} onClick={() => setTab("users")}>Users ({profiles.length})</TabBtn>
-          <TabBtn active={tab === "challenges"} onClick={() => setTab("challenges")}>Challenges ({challenges.length})</TabBtn>
-          <TabBtn active={tab === "submissions"} onClick={() => setTab("submissions")}>Submissions ({subs.length})</TabBtn>
+        <div className="mb-8">
+          <h2 className="mb-3 text-sm font-medium text-muted-foreground">Academy management</h2>
+          <div className="grid gap-2">
+            <AdminSectionButton
+              active={tab === "users"}
+              onClick={() => setTab("users")}
+              icon={<Users className="h-5 w-5" />}
+              label="Users & account details"
+              count={profiles.length}
+            />
+            <AdminSectionButton
+              active={tab === "challenges"}
+              onClick={() => setTab("challenges")}
+              icon={<Trophy className="h-5 w-5" />}
+              label="Challenges & flag setup"
+              count={challenges.length}
+            />
+            <AdminSectionButton
+              active={tab === "submissions"}
+              onClick={() => setTab("submissions")}
+              icon={<Flag className="h-5 w-5" />}
+              label="Flag submissions"
+              count={subs.length}
+            />
+          </div>
         </div>
 
         {tab === "users" && (
@@ -555,27 +578,47 @@ function ChallengeForm({
   );
 }
 
-function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-6">
-      <div className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-terminal [&>svg]:h-5 [&>svg]:w-5">
-        {icon}
-      </div>
-      <div className="mt-4 text-3xl font-bold font-mono">{value}</div>
-      <div className="text-sm text-muted-foreground">{label}</div>
+    <div className="rounded-md border border-border bg-card px-3 py-4 text-center sm:px-5 sm:py-5">
+      <div className="font-mono text-2xl font-bold text-terminal sm:text-3xl">{value}</div>
+      <div className="mt-1 text-xs text-muted-foreground sm:text-sm">{label}</div>
     </div>
   );
 }
 
-function TabBtn({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function AdminSectionButton({
+  active,
+  onClick,
+  icon,
+  label,
+  count,
+}: {
+  active: boolean;
+  onClick: () => void;
+  icon: React.ReactNode;
+  label: string;
+  count: number;
+}) {
   return (
-    <button
+    <Button
+      type="button"
+      variant="ghost"
       onClick={onClick}
-      className={`px-4 py-2 text-sm font-mono border-b-2 transition-colors -mb-px whitespace-nowrap ${
-        active ? "border-terminal text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
+      className={`h-auto w-full justify-between rounded-md border px-4 py-4 text-left transition-colors sm:px-5 ${
+        active ? "border-primary/50 bg-primary/10" : "border-border bg-card hover:bg-muted/50"
       }`}
     >
-      {children}
-    </button>
+      <span className="flex min-w-0 items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-terminal">
+          {icon}
+        </span>
+        <span className="min-w-0 truncate font-medium">{label}</span>
+      </span>
+      <span className="ml-3 flex shrink-0 items-center gap-2 text-muted-foreground">
+        <span className="font-mono text-xs">{count}</span>
+        <ChevronRight className="h-4 w-4" />
+      </span>
+    </Button>
   );
 }

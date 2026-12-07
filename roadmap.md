@@ -1,0 +1,2 @@
+- [x] Restyle the admin panel as a responsive overview with clear user, challenge, and submission sections.
+- [x] Add certificate verification to the Academy top navigation.

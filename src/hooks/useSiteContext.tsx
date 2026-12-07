@@ -2,6 +2,7 @@ import { useRouterState } from "@tanstack/react-router";
 
 const ACADEMY_PATHS = [
   "/academy",
+  "/admin",
   "/courses",
   "/labs",
   "/leaderboard",
